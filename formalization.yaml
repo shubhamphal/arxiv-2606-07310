@@ -1,0 +1,386 @@
+version: "v0.4"
+
+project:
+  name: "arxiv-2606-07310"
+  description: >
+    Complete Lean 4 and Mathlib formalization resolving Question 3.4 and companion Question 3.3 of
+    Felipe Hernandez and Luke Hetzel ("On growth rates of infinite and finite sumsets",
+    arXiv:2606.07310v1, submitted June 5, 2026, Section 3.2, p. 7) in the negative and proving
+    exact three-phase lower-ratio dichotomies across all growth functions H : Nat -> Nat, all color
+    counts r >= 2, and all sumset arities k >= 2. Writing alpha_-(H) = liminf_{N -> infty} H(N)/N
+    in [0, infty], we prove that an r-coloring of the positive integers forcing
+    max_{1 <= j <= k} |B_j cap [1, N]| < H(N) eventually on all infinite monochromatic k-fold
+    sumsets exists iff alpha_-(H) > 0 (via subsequence-density idempotent ultrafilters in Stone-Cech
+    compactification and an explicit base-r Borel-normal word with balanced color densities 1/r and
+    two-sided shifted-cylinder discrepancy), that a lower-density-1 subset A achieving the analogous
+    eventual bound exists iff alpha_-(H) >= 1, and that the universal dyadic parity 2-coloring
+    enforces sharp logarithmic ceilings on monochromatic IP-sets and symmetric or distinct-pair
+    sumsets.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "11B30"
+    - "05D10"
+    - "11B05"
+    - "11B13"
+
+sources:
+  - title: "Sharp Lower-Ratio Dichotomies for Eventual Growth Bounds on Infinite Monochromatic and Dense Sumsets"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/arxiv_2606_07310.pdf"
+    relationship: "other"
+    note: >
+      Accompanying self-contained 17-page AMS paper (LaTeX source at paper/arxiv_2606_07310.tex)
+      resolving Question 3.4 and Question 3.3 of arXiv:2606.07310v1 in the negative, establishing
+      the exact alpha_-(H) > 0 and alpha_-(H) >= 1 eventual-bound characterizations for all r >= 2
+      and k >= 2, the factorial step oscillation counterexample, and sharp dyadic parity ceilings
+      on IP-sets and symmetric sumsets, mapping all 44 public declarations in Arxiv260607310.lean.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "On growth rates of infinite and finite sumsets"
+    authors:
+      - "Felipe Hernandez"
+      - "Luke Hetzel"
+    type: "paper"
+    location: "https://arxiv.org/abs/2606.07310"
+    relationship: "background"
+    note: >
+      arXiv:2606.07310v1 [math.CO] (submitted June 5, 2026, 18 pp.); poses Question 3.4 and
+      Question 3.3 in Section 3.2, p. 7 (cf. Remark 1.2, p. 2) on eventual maximum-growth bounds
+      max(|B cap [1, N]|, |C cap [1, N]|) < H(N) for infinite monochromatic and lower-density-1
+      sumsets B + C in the positive integers.
+  - title: "Algebra in the Stone-Cech Compactification: Theory and Applications"
+    authors:
+      - "Neil Hindman"
+      - "Dona Strauss"
+    type: "paper"
+    location: "https://doi.org/10.1515/9783110258356"
+    relationship: "background"
+    note: >
+      Walter de Gruyter, Berlin, 2nd rev. and extended ed. (2012); classical background on
+      right-topological semigroups and idempotent ultrafilters in the Stone-Cech compactification
+      of the positive integers.
+  - title: "Distal transformation groups"
+    authors:
+      - "Robert Ellis"
+    type: "paper"
+    location: "https://doi.org/10.2140/pjm.1958.8.401"
+    relationship: "background"
+    note: >
+      Pacific Journal of Mathematics 8 (1958), no. 3, 401-405; Ellis's idempotent lemma for
+      compact Hausdorff semigroups.
+  - title: "The construction of decimals normal in the scale of ten"
+    authors:
+      - "D. G. Champernowne"
+    type: "paper"
+    location: "https://doi.org/10.1112/jlms/s1-8.4.254"
+    relationship: "background"
+    note: >
+      Journal of the London Mathematical Society s1-8 (1933), no. 4, 254-260; classical background
+      on explicit concatenative Borel-normal sequences.
+
+status:
+  scope: >
+    Complete proofs of all 22 exported theorems in namespace Arxiv260607310: the lower-ratio
+    characterizations lowerGrowthRatio_pos_iff and lowerGrowthRatio_ge_one_iff; subsequence-density
+    idempotent partial-sumset existence and syndetic k-fold unboundedness
+    (subseq_idempotent_partial_sumsets, syndetic_kfold_growth_unbounded); explicit base-r
+    lexicon-power Borel-normal word range, two-sided shifted-cylinder discrepancy, exact r^{-m}
+    cylinder density, balanced 1/r color density, and universal zero-density summand forcing
+    (normalWord_lt, normalWord_cylinder_discrepancy, normalWord_cylinder_density,
+    normalWord_color_density, normalWord_monochromatic_kfold_zero_density); exact all-r, all-k
+    Question 3.4 characterization, negative resolution of Question 3.4, and oscillating factorial
+    step counterexample with limsup H(N)/N = 1 (eventual_coloring_bound_iff, question_3_4_iff,
+    not_question_3_4, factorialStep_no_coloring_bound); upper-density-1 partial sumsets in
+    lower-density-1 sets, exact all-k Question 3.3 characterization, negative resolution of
+    Question 3.3, and three-phase separation (density_one_partial_sumsets_upper_density_one,
+    eventual_density_one_bound_iff, question_3_3_iff, not_question_3_3, three_phase_separation);
+    and sharp universal dyadic parity ceilings and witnesses on monochromatic IP-sets,
+    distinct-pair sumsets, and symmetric self-sumsets (dyadicColoring_finiteSums_bound,
+    dyadicColoring_finiteSums_sharp, dyadicColoring_distinctPairSums_bound,
+    dyadicColoring_selfSums_sharp).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind proving and verification pipeline"
+      tool_setup: >
+        Gemini system performing proof construction, Lean 4 formalization against Mathlib, kernel
+        and axiom verification, comparator checking, and AMS paper preparation.
+      scope: >
+        Subsequence-density ultrafilter closed ideal and Ellis-Numakura idempotent construction in
+        StoneCech Nat, k-fold partial-sumset and syndetic extraction, explicit base-r lexicon-power
+        Borel-normal word and two-sided shifted-cylinder discrepancy and zero-density summand
+        forcing, exact Question 3.4 and Question 3.3 lower-ratio dichotomies and negative
+        resolutions, factorial step oscillation witness, sparse shifted-interval lower-density-1
+        construction, sharp dyadic parity IP-set and symmetric-sumset ceilings, Lean 4
+        formalization in Arxiv260607310.lean, and companion exposition paper/arxiv_2606_07310.tex.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >
+    Verified statement fidelity of all 22 public definitions (IsPosIntSet, IsGrowthFunction,
+    prefixCount, lowerGrowthRatio, lowerNaturalDensity, HasEventualColoringBound,
+    HasEventualDensityOneBound, normalWord, factorialStep, dyadicColoring, finiteSums,
+    distinctPairSums, selfSums) and all 22 exported theorems against Questions 3.4 and 3.3 of
+    arXiv:2606.07310v1, checked zero-sorry and standard-axiom-only compilation under
+    mathlibStandardSet linters at default heartbeat budget, verified Challenge.lean against
+    Solution.lean with comparator, and checked declaration and proof alignment with
+    paper/arxiv_2606_07310.tex.
+
+dependencies:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  mathlib: "v4.35.0-rc2"
+
+entrypoints:
+  - path: "Arxiv260607310.lean"
+    description: >
+      Self-contained definitions and complete proofs resolving Questions 3.4 and 3.3 of
+      arXiv:2606.07310v1 in the negative and proving the exact three-phase lower-ratio dichotomies,
+      explicit Borel-normal word shifted-cylinder discrepancy, and sharp dyadic parity ceilings.
+
+alignment:
+  definitions:
+    - source: "Section 1.1"
+      lean: "Arxiv260607310.IsPosIntSet"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Predicate asserting that a subset B of Nat consists entirely of positive integers b >= 1."
+    - source: "Section 1.1"
+      lean: "Arxiv260607310.IsGrowthFunction"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Admissible growth function H : Nat -> Nat positive and non-decreasing on [1, infty) and tending to infinity."
+    - source: "Section 1.1"
+      lean: "Arxiv260607310.prefixCount"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Prefix counting function |B cap [1, N]| of a subset B of positive integers."
+    - source: "Section 1.2, eq. (1.3)"
+      lean: "Arxiv260607310.lowerGrowthRatio"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Lower growth ratio alpha_-(H) = liminf_{N -> infty} (H N : ENNReal) / (N : ENNReal) in [0, infty]."
+    - source: "Section 1.1, eq. (1.1)"
+      lean: "Arxiv260607310.upperNaturalDensity"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Upper natural density limsup_{N -> infty} |A cap [1, N]| / N in ENNReal."
+    - source: "Section 1.1, eq. (1.1)"
+      lean: "Arxiv260607310.lowerNaturalDensity"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Lower natural density liminf_{N -> infty} |A cap [1, N]| / N in ENNReal."
+    - source: "Section 1.1"
+      lean: "Arxiv260607310.HasNaturalDensity"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Exact natural density predicate Tendsto (|A cap [1, N]| / N) atTop (nhds alpha)."
+    - source: "Section 1.2, Theorem 1.4"
+      lean: "Arxiv260607310.IsSyndeticPos"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Bounded-gaps syndeticity predicate on subsets S of the positive integers."
+    - source: "Section 1.2, Theorem 1.3"
+      lean: "Arxiv260607310.IsMonochromaticKFold"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Monochromaticity of the k-fold sumset B_0 + ... + B_{k-1} in a single color col < r."
+    - source: "Section 1.2, Theorem 1.3"
+      lean: "Arxiv260607310.HasEventualColoringBound"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Existence of an r-coloring of positive integers forcing eventual |B_i cap [1, N]| < H N on all infinite monochromatic k-fold sumsets."
+    - source: "Section 1.2, Theorem 1.6"
+      lean: "Arxiv260607310.HasEventualDensityOneBound"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Existence of a lower-density-1 subset A of positive integers forcing eventual |B_i cap [1, N]| < H N on all infinite B_0 + ... + B_{k-1} subseteq A."
+    - source: "Section 4, eq. (4.1)"
+      lean: "Arxiv260607310.blockLen"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Length L * r^L of a single complete length-L base-r lexicon block."
+    - source: "Section 4, eq. (4.1)"
+      lean: "Arxiv260607310.stageReps"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Repetition count r^(L^2) of the length-L lexicon block in stage L of normalWord r."
+    - source: "Section 4, eq. (4.1)"
+      lean: "Arxiv260607310.stageLen"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Total length L * r^(L^2 + L) of stage L of normalWord r."
+    - source: "Section 4, eq. (4.1)"
+      lean: "Arxiv260607310.stageStart"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Cumulative starting offset sum_{i=1}^{L-1} stageLen r i of stage L."
+    - source: "Section 4, eq. (4.1)"
+      lean: "Arxiv260607310.stageOf"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Unique stage index L >= 1 with stageStart r L <= n < stageStart r (L + 1) for r >= 2."
+    - source: "Section 1.2, Theorem 1.5; Section 4"
+      lean: "Arxiv260607310.normalWord"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Explicit universal base-r Borel-normal word chi_r : Nat -> {0, ..., r - 1}."
+    - source: "Section 1.2, Theorem 1.3(3)"
+      lean: "Arxiv260607310.factorialStep"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Oscillating factorial step growth function equal to (m + 1)! on [(m + 1)!, (m + 2)!)."
+    - source: "Section 1.2, Theorem 1.7"
+      lean: "Arxiv260607310.dyadicColoring"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Universal dyadic parity 2-coloring n |-> Nat.testBit (Nat.log 2 n) 0."
+    - source: "Section 1.2, Theorem 1.7(1)"
+      lean: "Arxiv260607310.finiteSums"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "IP-set FS(B) of all sums of finite nonempty subsets of B."
+    - source: "Section 1.2, Theorem 1.7(2)"
+      lean: "Arxiv260607310.distinctPairSums"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Restricted distinct-pair sumset {b_1 + b_2 | b_1, b_2 in B, b_1 != b_2}."
+    - source: "Section 1.2, Theorem 1.7(2)"
+      lean: "Arxiv260607310.selfSums"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Symmetric unrestricted self-sumset B + B = {b_1 + b_2 | b_1, b_2 in B}."
+  statements:
+    - source: "Proposition 2.2(1)"
+      lean: "Arxiv260607310.lowerGrowthRatio_pos_iff"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Equivalence between lowerGrowthRatio H > 0 and eventual linear lower bound m * H N >= N."
+    - source: "Proposition 2.2(3)"
+      lean: "Arxiv260607310.lowerGrowthRatio_ge_one_iff"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Equivalence between lowerGrowthRatio H >= 1 and eventual (1 - eps) linear lower bounds."
+    - source: "Theorem 1.4(1)"
+      lean: "Arxiv260607310.subseq_idempotent_partial_sumsets"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Existence of k pairwise disjoint infinite sets with monochromatic nonempty partial sumsets and infinitely many |B_j cap [1, N]| > H N when alpha_-(H) = 0."
+    - source: "Theorem 1.4(2)"
+      lean: "Arxiv260607310.syndetic_kfold_growth_unbounded"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Syndetic k-fold sumset extraction with each |B_j cap [1, N]| > H N infinitely often when alpha_-(H) = 0."
+    - source: "Theorem 1.5"
+      lean: "Arxiv260607310.normalWord_lt"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Range bound normalWord r n < r for all r >= 2 and n : Nat."
+    - source: "Theorem 1.5(1)"
+      lean: "Arxiv260607310.normalWord_cylinder_discrepancy"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Explicit finite-N two-sided shifted-cylinder discrepancy bound for normalWord r."
+    - source: "Theorem 1.5(2)"
+      lean: "Arxiv260607310.normalWord_cylinder_density"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Exact natural density r^{-m} of every m-point shifted cylinder in normalWord r."
+    - source: "Theorem 1.5(2)"
+      lean: "Arxiv260607310.normalWord_color_density"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Balanced exact and lower natural density 1/r of every color class of normalWord r."
+    - source: "Theorem 1.5(3)"
+      lean: "Arxiv260607310.normalWord_monochromatic_kfold_zero_density"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Every infinite monochromatic k-fold sumset under normalWord r has zero natural and upper natural density in every summand."
+    - source: "Theorem 1.3(1)"
+      lean: "Arxiv260607310.eventual_coloring_bound_iff"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Exact dichotomy HasEventualColoringBound r k H <-> 0 < lowerGrowthRatio H for all r >= 2, k >= 2, and H : Nat -> Nat."
+    - source: "Theorem 1.3(2)"
+      lean: "Arxiv260607310.question_3_4_iff"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Exact characterization of Question 3.4 (r = 2, k = 2, Bool colorings) by 0 < lowerGrowthRatio H."
+    - source: "Theorem 1.3(2); Question 3.4"
+      lean: "Arxiv260607310.not_question_3_4"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Complete negative resolution of Question 3.4 of Hernandez and Hetzel (arXiv:2606.07310v1)."
+    - source: "Theorem 1.3(3)"
+      lean: "Arxiv260607310.factorialStep_no_coloring_bound"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Admissible oscillating factorialStep with limsup H(N)/N = 1, alpha_-(H) = 0, and failure of HasEventualColoringBound for all r, k >= 2."
+    - source: "Theorem 1.6(2)"
+      lean: "Arxiv260607310.density_one_partial_sumsets_upper_density_one"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Every lower-density-1 subset contains all nonempty partial sumsets of k pairwise disjoint infinite subsets of upper natural density 1."
+    - source: "Theorem 1.6(1)"
+      lean: "Arxiv260607310.eventual_density_one_bound_iff"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Exact dichotomy HasEventualDensityOneBound k H <-> 1 <= lowerGrowthRatio H for all k >= 2 and H : Nat -> Nat."
+    - source: "Theorem 1.6(1); Question 3.3"
+      lean: "Arxiv260607310.question_3_3_iff"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Exact characterization of Question 3.3 (k = 2) by 1 <= lowerGrowthRatio H."
+    - source: "Theorem 1.6(1); Question 3.3"
+      lean: "Arxiv260607310.not_question_3_3"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Complete negative resolution of Question 3.3 of Hernandez and Hetzel (arXiv:2606.07310v1)."
+    - source: "Theorem 1.6(3)"
+      lean: "Arxiv260607310.three_phase_separation"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Explicit admissible growth functions floor(sqrt N), floor((N + 1)/2), and max(1, N - floor(sqrt N)) separating all three regimes of alpha_-(H)."
+    - source: "Theorem 1.7(1)"
+      lean: "Arxiv260607310.dyadicColoring_finiteSums_bound"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Universal dyadic parity IP-set ceiling |B cap [1, N]| <= floor(floor(log_2 N)/2) + 1 for every monochromatic FS(B)."
+    - source: "Theorem 1.7(1)"
+      lean: "Arxiv260607310.dyadicColoring_finiteSums_sharp"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Simultaneous all-N attainment of the IP-set ceiling by B_IP = {4^j | j >= 0}."
+    - source: "Theorem 1.7(2)"
+      lean: "Arxiv260607310.dyadicColoring_distinctPairSums_bound"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Universal dyadic parity distinct-pair ceiling |B cap [1, N]| <= b_0 * (floor(log_2 N) + 1) for every b_0 in B."
+    - source: "Theorem 1.7(2)-(3)"
+      lean: "Arxiv260607310.dyadicColoring_selfSums_sharp"
+      module: "Arxiv260607310"
+      status: "exact"
+      note: "Logarithmic self-sumset witness B_sym = {2^(2j+3) - 1 | j >= 0} and separation of symmetric from asymmetric monochromatic sumsets at floor(sqrt N)."

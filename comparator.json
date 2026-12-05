@@ -1,0 +1,34 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv260607310.lowerGrowthRatio_pos_iff",
+    "Arxiv260607310.lowerGrowthRatio_ge_one_iff",
+    "Arxiv260607310.subseq_idempotent_partial_sumsets",
+    "Arxiv260607310.syndetic_kfold_growth_unbounded",
+    "Arxiv260607310.normalWord_lt",
+    "Arxiv260607310.normalWord_cylinder_discrepancy",
+    "Arxiv260607310.normalWord_cylinder_density",
+    "Arxiv260607310.normalWord_color_density",
+    "Arxiv260607310.normalWord_monochromatic_kfold_zero_density",
+    "Arxiv260607310.eventual_coloring_bound_iff",
+    "Arxiv260607310.question_3_4_iff",
+    "Arxiv260607310.not_question_3_4",
+    "Arxiv260607310.factorialStep_no_coloring_bound",
+    "Arxiv260607310.density_one_partial_sumsets_upper_density_one",
+    "Arxiv260607310.eventual_density_one_bound_iff",
+    "Arxiv260607310.question_3_3_iff",
+    "Arxiv260607310.not_question_3_3",
+    "Arxiv260607310.three_phase_separation",
+    "Arxiv260607310.dyadicColoring_finiteSums_bound",
+    "Arxiv260607310.dyadicColoring_finiteSums_sharp",
+    "Arxiv260607310.dyadicColoring_distinctPairSums_bound",
+    "Arxiv260607310.dyadicColoring_selfSums_sharp"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

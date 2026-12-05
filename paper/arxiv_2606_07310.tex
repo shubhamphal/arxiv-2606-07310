@@ -1,0 +1,684 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+\usepackage{enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarks=false,hypertexnames=false]{hyperref}
+\raggedbottom
+
+\setlist[enumerate]{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\setlist[itemize]{leftmargin=1.8em,itemsep=2pt,topsep=4pt}
+
+\theoremstyle{plain}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+
+\theoremstyle{definition}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{question*}{Question}
+
+\theoremstyle{remark}
+\newtheorem*{remark*}{Remark}
+
+
+\title[Eventual Growth Bounds on Infinite Monochromatic and Dense Sumsets]{Sharp Lower-Ratio Dichotomies for Eventual Growth Bounds\\on Infinite Monochromatic and Dense Sumsets}
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+\subjclass[2020]{Primary 11B30; Secondary 05D10, 11B05, 11B13}
+\keywords{Infinite sumsets, monochromatic sumsets, Ramsey theory on the integers, idempotent ultrafilters, Stone--\v{C}ech compactification, Borel-normal words, natural density, syndetic sets, IP-sets}
+
+\begin{document}
+
+\begin{abstract}
+Let $\mathbb{N} = \{1, 2, 3, \ldots\}$, and write $[N] = \{1, \ldots, N\}$ for each $N \in \mathbb{N}$. For an unbounded non-decreasing function $\mathcal{H} : \mathbb{N} \to \mathbb{N}$, Felipe Hern\'andez and Luke Hetzel proved that there exists a $2$-coloring of $\mathbb{N}$ such that every pair of infinite sets $B, C \subseteq \mathbb{N}$ with $B + C$ monochromatic satisfies $\max\{|B \cap [N]|, |C \cap [N]|\} < \mathcal{H}(N)$ for infinitely many $N \in \mathbb{N}$, and that there exists a set $A \subseteq \mathbb{N}$ of lower natural density $\underline{d}(A) = 1$ such that every pair of infinite sets $B, C \subseteq \mathbb{N}$ with $B + C \subseteq A$ satisfies $\min\{|B \cap [N]|, |C \cap [N]|\} < \mathcal{H}(N)$ for infinitely many $N \in \mathbb{N}$. In Question 3.4 and Question 3.3 of their paper, they asked whether for every non-decreasing function $\mathcal{H} : \mathbb{N} \to \mathbb{N}$ tending to infinity there exists a $2$-coloring of $\mathbb{N}$ (respectively, a set $A \subseteq \mathbb{N}$ with $\underline{d}(A) = 1$) forcing $\max\{|B \cap [N]|, |C \cap [N]|\} < \mathcal{H}(N)$ for all sufficiently large $N$ across all infinite pairs $B, C \subseteq \mathbb{N}$ with $B + C$ monochromatic (respectively, $B + C \subseteq A$).
+
+We answer both Question 3.4 and Question 3.3 in the negative and establish exact necessary and sufficient characterizations for all functions $\mathcal{H} : \mathbb{N} \to \mathbb{N}$, all numbers of colors $r \ge 2$, and all sumset arities $k \ge 2$. Let $\alpha_-(\mathcal{H}) = \liminf_{N \to \infty} \mathcal{H}(N)/N \in [0, \infty]$. First, an $r$-coloring of $\mathbb{N}$ forcing $\max_{1 \le j \le k} |B_j \cap [N]| < \mathcal{H}(N)$ eventually on all infinite sets $B_1, \ldots, B_k \subseteq \mathbb{N}$ with $B_1 + \ldots + B_k$ monochromatic exists if and only if $\alpha_-(\mathcal{H}) > 0$. When $\alpha_-(\mathcal{H}) = 0$, subsequence-density idempotent ultrafilters in $(\beta\mathbb{N}, \oplus)$ yield, for every finite coloring of $\mathbb{N}$, a single color class containing all nonempty partial sumsets of $k$ pairwise disjoint infinite subsets $B_1, \ldots, B_k \subseteq \mathbb{N}$ with $|B_j \cap [N]| > \mathcal{H}(N)$ infinitely often for each $j$; an analogous conclusion holds in every syndetic subset of $\mathbb{N}$, and an oscillating factorial step function shows that $\limsup_{N \to \infty} \mathcal{H}(N)/N = 1$ does not suffice. Conversely, a single explicit base-$r$ Borel-normal word with balanced color densities $1/r$ and explicit two-sided shifted-cylinder discrepancy forces $d(B_1) = \ldots = d(B_k) = 0$ on all infinite monochromatic $k$-fold sumsets, simultaneously handling every $\mathcal{H}$ with $\alpha_-(\mathcal{H}) > 0$. Second, a subset $A \subseteq \mathbb{N}$ with $\underline{d}(A) = 1$ forcing $\max_{1 \le j \le k} |B_j \cap [N]| < \mathcal{H}(N)$ eventually on all infinite $B_1, \ldots, B_k \subseteq \mathbb{N}$ with $B_1 + \ldots + B_k \subseteq A$ exists if and only if $\alpha_-(\mathcal{H}) \ge 1$, strictly separating Questions 3.3 and 3.4 across the intermediate regime $0 < \alpha_-(\mathcal{H}) < 1$. Third, the universal dyadic parity $2$-coloring $n \mapsto \lfloor \log_2 n \rfloor \bmod 2$ enforces sharp logarithmic ceilings on monochromatic IP-sets $\mathrm{FS}(B)$ and monochromatic distinct-pair or symmetric sumsets $B +_{\neq} B$ and $B + B$, separating symmetric from asymmetric monochromatic sumsets for all superlogarithmic sublinear growth rates.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Background and problem statements}
+
+Throughout this paper we follow the conventions of Hern\'andez and Hetzel \cite[Section~2, p.~3]{HernandezHetzel2026}: $\mathbb{N} = \{1, 2, 3, \ldots\}$ denotes the set of positive integers, $\mathbb{N}_0 = \{0, 1, 2, \ldots\}$ denotes the set of non-negative integers, $[N] = \{1, \ldots, N\}$ for $N \in \mathbb{N}$, and $[M, N) = \{M, M + 1, \ldots, N - 1\}$ for $M, N \in \mathbb{N}_0$. For a subset $A \subseteq \mathbb{N}$, its prefix counting function is $|A \cap [N]|$, and its lower and upper natural densities \cite[Definition~2.1, p.~3]{HernandezHetzel2026} are
+
+\begin{equation}
+\underline{d}(A) = \liminf_{N \to \infty} \frac{|A \cap [N]|}{N}, \qquad \overline{d}(A) = \limsup_{N \to \infty} \frac{|A \cap [N]|}{N}. \tag{1.1}
+\end{equation}
+
+When $\underline{d}(A) = \overline{d}(A) = \delta$, we say that $A$ has natural density $d(A) = \delta$. For subsets $B_1, \ldots, B_k \subseteq \mathbb{N}$ with $k \ge 2$, their $k$-fold sumset is $B_1 + \ldots + B_k = \{b_1 + \ldots + b_k : b_j \in B_j \text{ for } 1 \le j \le k\}$, and for an integer $r \ge 1$ an $r$-coloring of $\mathbb{N}$ is a map $c : \mathbb{N} \to \{0, 1, \ldots, r - 1\}$; a subset $S \subseteq \mathbb{N}$ is monochromatic under $c$ if $c$ is constant on $S$.
+
+The interplay between additive density and infinite sumsets has undergone rapid development since Moreira, Richter, and Robertson \cite{MRR2019} resolved a longstanding conjecture of Erd\H{o}s by proving that every subset of $\mathbb{N}$ of positive upper Banach density contains $B + C$ for some infinite sets $B, C \subseteq \mathbb{N}$, building on earlier intersectivity and ultrafilter advances of Bergelson \cite{Bergelson1985}, Nathanson \cite{Nathanson1980}, and Di Nasso, Goldbring, Jin, Leth, Lupini, and Mahlburg \cite{DiNasso2015}; a short ergodic-theoretic proof was subsequently given by Host \cite{Host2019}, and far-reaching extensions to higher-order sumsets, shifted diagonal sumsets $B + B + t$, density finite sums, asymmetric configurations, and amenable groups were established by Kra, Moreira, Richter, and Robertson \cite{KMRR2024JAMS,KMRR2024CAMS,KMRR2026Invent}, Charamaras and Mountakis \cite{CharamarasMountakis2025}, and Kousek \cite{Kousek2026}. Earlier, Hindman \cite{Hindman1974} proved the partition regularity of finite-sums IP-sets $\mathrm{FS}(B)$ under all finite colorings of $\mathbb{N}$, while Hindman \cite{Hindman1982} and Host \cite{Host2019} constructed sets of positive density (and finite colorings) showing that one cannot in general force an infinite sumset summand $B$ to have positive upper density.
+
+Motivated by this zero-density obstruction, Kra, Moreira, Richter, and Robertson \cite[Section~4.3, Question~4.9]{KMRR2025BAMS} asked whether for a given $\delta \in (0, 1)$ there exists an unbounded non-decreasing function $\mathcal{H} : \mathbb{N} \to \mathbb{N}$ such that every set $A \subseteq \mathbb{N}$ with $\underline{d}(A) \ge \delta$ contains $B + C$ with $\min\{|B \cap [N]|, |C \cap [N]|\} \ge \mathcal{H}(N)$ for all sufficiently large $N$, noting that even the finite-coloring analogue remained open. (In the parallel finitary regime \cite[Conjecture~4.10 and Question~4.12]{KMRR2025BAMS}, logarithmic lower and matching upper bounds were proved by Hern\'andez and Hetzel \cite[Theorem~B and Corollary~C, p.~3]{HernandezHetzel2026} and by Dahia, Marciano, and Souza \cite{DahiaMarcianoSouza2026}.) In the infinitary setting, Hern\'andez and Hetzel \cite[Theorem~A, p.~2]{HernandezHetzel2026} answered \cite[Question~4.9]{KMRR2025BAMS} and its coloring analogue in the negative: for every non-decreasing function $\mathcal{H} : \mathbb{N} \to \mathbb{N}$ with $\mathcal{H}(N) \to \infty$ as $N \to \infty$, (1) there is a $2$-coloring of $\mathbb{N}$ such that every pair of infinite sets $B, C \subseteq \mathbb{N}$ with $B + C$ monochromatic satisfies $\max\{|B \cap [N]|, |C \cap [N]|\} < \mathcal{H}(N)$ for infinitely many $N \in \mathbb{N}$, and (2) there is a set $A \subseteq \mathbb{N}$ with $\underline{d}(A) = 1$ such that every pair of infinite sets $B, C \subseteq \mathbb{N}$ with $B + C \subseteq A$ satisfies $\min\{|B \cap [N]|, |C \cap [N]|\} < \mathcal{H}(N)$ for infinitely many $N \in \mathbb{N}$.
+
+In \cite[Remark~1.2, p.~2]{HernandezHetzel2026} and at the conclusion of \cite[Section~3.2, p.~7]{HernandezHetzel2026} (following the observation in \cite[Remark~3.1, p.~5]{HernandezHetzel2026} that both color classes in their coloring construction have lower natural density $0$), Felipe Hern\'andez and Luke Hetzel (submitted June 5, 2026; compiled preprint dated June 8, 2026) asked whether the infinitely-often upper bounds in Theorem A can be upgraded to hold for all sufficiently large $N$.
+
+\par\medskip\noindent\textbf{Question 1.1} (Hern\'andez and Hetzel \cite[Section~3.2, Question~3.4, p.~7]{HernandezHetzel2026})\textbf{.}\ {\itshape Let $\mathcal{H} : \mathbb{N} \to \mathbb{N}$ be a non-decreasing function with $\mathcal{H}(N) \to \infty$ as $N \to \infty$. Does there always exist a $2$-coloring of $\mathbb{N}$ such that for every pair of infinite sets $B, C \subseteq \mathbb{N}$ with $B + C$ monochromatic one has $\max\{|B \cap [N]|, |C \cap [N]|\} < \mathcal{H}(N)$ for all sufficiently large $N$. (In the printed statement of \cite[Question~3.4, p.~7]{HernandezHetzel2026} and its TeX source, $B, C \subseteq \mathbb{N}$ carries a minor font omission $B, C \subseteq N$ on the symbol $\mathbb{N}$, while the surrounding sentence and \cite[Question~3.3, p.~7]{HernandezHetzel2026} specify $B, C \subseteq \mathbb{N}$.)}
+
+\par\medskip\noindent\textbf{Question 1.2} (Hern\'andez and Hetzel \cite[Section~3.2, Question~3.3, p.~7]{HernandezHetzel2026})\textbf{.}\ {\itshape Let $\mathcal{H} : \mathbb{N} \to \mathbb{N}$ be a non-decreasing function with $\mathcal{H}(N) \to \infty$ as $N \to \infty$. Does there always exist a set $A \subseteq \mathbb{N}$ with $\underline{d}(A) = 1$ such that for every pair of infinite sets $B, C \subseteq \mathbb{N}$ with $B + C \subseteq A$ one has $\max\{|B \cap [N]|, |C \cap [N]|\} < \mathcal{H}(N)$ for all sufficiently large $N$.}
+
+\subsection{Main results}
+
+Our primary invariant classifies arbitrary functions $\mathcal{H} : \mathbb{N} \to \mathbb{N}$ (even without monotonicity or unboundedness hypotheses). Define the extended lower growth ratio in $[0, \infty]$ by
+
+\begin{equation}
+\alpha_-(\mathcal{H}) = \liminf_{N \to \infty} \frac{\mathcal{H}(N)}{N} \in [0, \infty], \tag{1.2}
+\end{equation}
+
+computed in the complete lattice $[0, \infty]$ so that superlinear functions such as $\mathcal{H}(N) = N^2$ satisfy $\alpha_-(\mathcal{H}) = \infty$ without conditional-completeness truncation. By elementary archimedean considerations (Section 2), $\alpha_-(\mathcal{H}) > 0$ holds if and only if there exist a real constant $\delta > 0$ and $N_0 \in \mathbb{N}$ such that $\mathcal{H}(N) \ge \delta N$ for all $N \ge N_0$, while $\alpha_-(\mathcal{H}) \ge 1$ holds if and only if for every real $c < 1$ there exists $N_0 \in \mathbb{N}$ such that $\mathcal{H}(N) \ge c N$ for all $N \ge N_0$.
+
+Our first main theorem settles Question 1.1 in the negative and determines the exact criterion for every number of colors $r \ge 2$, every sumset arity $k \ge 2$, and every function $\mathcal{H} : \mathbb{N} \to \mathbb{N}$.
+
+\par\medskip\noindent\textbf{Theorem 1.3} (All-color, all-arity dichotomy for Question 3.4)\textbf{.}\ {\itshape Let $r \ge 2$ and $k \ge 2$ be integers, and let $\mathcal{H} : \mathbb{N} \to \mathbb{N}$ be any function. The following two assertions are equivalent:}
+
+\begin{enumerate}
+\item {\itshape There exists an $r$-coloring $c : \mathbb{N} \to \{0, \ldots, r - 1\}$ such that for every $k$-tuple of infinite sets $B_1, \ldots, B_k \subseteq \mathbb{N}$ with $B_1 + \ldots + B_k$ monochromatic under $c$, there exists $N_0 \in \mathbb{N}$ such that $\max_{1 \le j \le k} |B_j \cap [N]| < \mathcal{H}(N)$ for all $N \ge N_0$.}
+\item {\itshape The lower growth ratio satisfies $\alpha_-(\mathcal{H}) > 0$.}
+\end{enumerate}
+
+{\itshape In particular, taking $r = k = 2$, Question 3.4 of Hern\'andez and Hetzel \cite{HernandezHetzel2026} has a negative answer: it fails for every admissible growth function $\mathcal{H}$ with $\alpha_-(\mathcal{H}) = 0$ (including every sublinear function such as $\mathcal{H}(N) = \lfloor \sqrt{N} \rfloor$, as well as the oscillating factorial step function $\mathcal{H}_{\mathrm{fac}}(N) = (m + 1)!$ on $[(m + 1)!, (m + 2)!)$ which satisfies $\limsup_{N \to \infty} \mathcal{H}_{\mathrm{fac}}(N)/N = 1$ and $\alpha_-(\mathcal{H}_{\mathrm{fac}}) = 0$), and holds for every function $\mathcal{H}$ with $\alpha_-(\mathcal{H}) > 0$.}
+
+Both implications of Theorem 1.3 yield substantially stronger structural conclusions, which we establish separately as Theorems 1.4 and 1.5.
+
+\par\medskip\noindent\textbf{Theorem 1.4} (Subsequence-density idempotent partial-sumset and syndetic theorems)\textbf{.}\ {\itshape Let $\mathcal{H} : \mathbb{N} \to \mathbb{N}$ satisfy $\alpha_-(\mathcal{H}) = 0$, and let $k \ge 1$ be an integer.}
+
+\begin{enumerate}
+\item {\itshape For every integer $r \ge 1$ and every $r$-coloring $c : \mathbb{N} \to \{0, \ldots, r - 1\}$, there exist a color $a \in \{0, \ldots, r - 1\}$ and $k$ pairwise disjoint infinite sets $B_1, \ldots, B_k \subseteq \mathbb{N}$ such that every nonempty partial sumset is monochromatic of color $a$,}
+\end{enumerate}
+\begin{equation}
+\bigcup_{\emptyset \neq I \subseteq \{1, \ldots, k\}} \left\{ \sum_{j \in I} b_j : b_j \in B_j \text{ for all } j \in I \right\} \subseteq c^{-1}(a), \tag{1.3}
+\end{equation}
+
+{\itshape and for every $j \in \{1, \ldots, k\}$ individually the set $\{N \in \mathbb{N} : |B_j \cap [N]| > \mathcal{H}(N)\}$ is infinite.}
+
+\begin{enumerate}
+\item {\itshape For every syndetic set $A \subseteq \mathbb{N}$ (that is, there exists $G \in \mathbb{N}_0$ such that for every $n \in \mathbb{N}$ some $g \in \{0, \ldots, G\}$ satisfies $n + g \in A$), there exist infinite sets $B_1, \ldots, B_k \subseteq \mathbb{N}$ with $B_1 + \ldots + B_k \subseteq A$ such that $\{N \in \mathbb{N} : |B_j \cap [N]| > \mathcal{H}(N)\}$ is infinite for every $j \in \{1, \ldots, k\}$.}
+\end{enumerate}
+
+\par\medskip\noindent\textbf{Theorem 1.5} (Universal balanced Borel-normal $r$-coloring)\textbf{.}\ {\itshape For every integer $r \ge 2$, the explicit base-$r$ lexicon-power word $\chi_r : \mathbb{N}_0 \to \{0, \ldots, r - 1\}$ constructed in Section 4 satisfies:}
+
+\begin{enumerate}
+\item {\itshape (Quantitative shifted-cylinder discrepancy.) For every $m \in \mathbb{N}_0$, every injective tuple of shifts $(s_1, \ldots, s_m) \in \mathbb{N}_0^m$ bounded above by $D \in \mathbb{N}_0$, every pattern $(a_1, \ldots, a_m) \in \{0, \ldots, r - 1\}^m$, every stage $L \ge \max(D + 2, 4)$, and every prefix length $N \in [T_r(L), T_r(L + 1))$ (where $T_r(L) = \sum_{i = 1}^{L - 1} i r^{i^2 + i}$),}
+\end{enumerate}
+\begin{equation}
+\left| \frac{1}{N} \bigl|\{n \in [0, N) : \chi_r(n + s_u) = a_u \text{ for all } 1 \le u \le m\}\bigr| - r^{-m} \right| \le \frac{D + 2}{L - 1}. \tag{1.4}
+\end{equation}
+
+\begin{enumerate}[resume]
+\item {\itshape (Shifted-cylinder normality and balanced colors.) Consequently, the shifted-cylinder set $\{n \in \mathbb{N} : \chi_r(n + s_u) = a_u \text{ for } 1 \le u \le m\}$ has exact natural density $r^{-m}$. In particular, each color class $\{n \in \mathbb{N} : \chi_r(n) = a\}$ ($0 \le a < r$) has exact natural density and lower natural density $1/r$ (equal to $1/2$ for $r = 2$, contrasting \cite[Remark~3.1, p.~5]{HernandezHetzel2026}).}
+\item {\itshape (Universal zero-density summand property.) For every integer $k \ge 2$, every color $a \in \{0, \ldots, r - 1\}$, and every $k$-tuple of infinite sets $B_1, \ldots, B_k \subseteq \mathbb{N}$ with $\chi_r(B_1 + \ldots + B_k) = \{a\}$, every summand has exact natural density $d(B_j) = 0$ and upper natural density $\overline{d}(B_j) = 0$. Thus a single coloring $\chi_r$ (independent of $\mathcal{H}$ and $k$) witnesses Assertion 1 of Theorem 1.3 simultaneously for all $k \ge 2$ and all $\mathcal{H}$ with $\alpha_-(\mathcal{H}) > 0$, and Theorem 1.4 cannot be strengthened to $\overline{d}(B_j) > 0$.}
+\end{enumerate}
+
+Our second main theorem resolves companion Question 1.2 with an equally sharp threshold at $\alpha_-(\mathcal{H}) = 1$, partitioning the space of admissible growth functions into three nonempty regimes.
+
+\par\medskip\noindent\textbf{Theorem 1.6} (All-arity dichotomy for Question 3.3 and three-phase separation)\textbf{.}\ {\itshape Let $k \ge 2$ be an integer, and let $\mathcal{H} : \mathbb{N} \to \mathbb{N}$ be any function.}
+
+\begin{enumerate}
+\item {\itshape There exists a set $A \subseteq \mathbb{N}$ with $\underline{d}(A) = 1$ such that every $k$-tuple of infinite sets $B_1, \ldots, B_k \subseteq \mathbb{N}$ with $B_1 + \ldots + B_k \subseteq A$ satisfies $\max_{1 \le j \le k} |B_j \cap [N]| < \mathcal{H}(N)$ for all sufficiently large $N$ if and only if $\alpha_-(\mathcal{H}) \ge 1$. In particular, Question 3.3 of Hern\'andez and Hetzel \cite{HernandezHetzel2026} has a negative answer.}
+\item {\itshape Moreover, for every $k \ge 1$ and every set $A \subseteq \mathbb{N}$ with $\underline{d}(A) = 1$, there exist $k$ pairwise disjoint infinite sets $B_1, \ldots, B_k \subseteq A$ (independent of $\mathcal{H}$) with all nonempty partial sumsets contained in $A$ and $\overline{d}(B_1) = \ldots = \overline{d}(B_k) = 1$.}
+\item {\itshape Each of the three non-trivial regimes of $\alpha_-(\mathcal{H})$ is realized by an explicit admissible growth function: $\mathcal{H}_1(N) = \lfloor \sqrt{N} \rfloor$ ($\alpha_- = 0$, both Question 3.4 and Question 3.3 fail for all $r, k \ge 2$); $\mathcal{H}_2(N) = \lceil N/2 \rceil = \lfloor (N + 1)/2 \rfloor$ ($\alpha_- = 1/2$, Question 3.4 holds for all $r, k \ge 2$ whereas Question 3.3 fails for all $k \ge 2$); and $\mathcal{H}_3(N) = \max(1, N - \lfloor \sqrt{N} \rfloor)$ ($\alpha_- = 1$ with $\mathcal{H}_3(N) < N$ for all $N \ge 2$, both Question 3.4 and Question 3.3 hold for all $r, k \ge 2$).}
+\end{enumerate}
+
+Finally, to pinpoint why the asymmetry of the summands $B_1, \ldots, B_k$ in Theorem 1.3 is essential, we prove sharp universal logarithmic bounds for monochromatic IP-sets $\mathrm{FS}(B) = \{\sum_{b \in F} b : F \subseteq B \text{ finite nonempty}\}$, monochromatic restricted (distinct-pair) sumsets $B +_{\neq} B = \{b_1 + b_2 : b_1, b_2 \in B,\, b_1 \neq b_2\}$, and monochromatic unrestricted self-sumsets $B + B = \{b_1 + b_2 : b_1, b_2 \in B\}$.
+
+\par\medskip\noindent\textbf{Theorem 1.7} (Sharp dyadic parity ceilings and symmetric-vs-asymmetric separation)\textbf{.}\ {\itshape Define the dyadic parity $2$-coloring $c_{\mathrm{dyad}} : \mathbb{N} \to \{0, 1\}$ by $c_{\mathrm{dyad}}(n) = \lfloor \log_2 n \rfloor \bmod 2$.}
+
+\begin{enumerate}
+\item {\itshape For every set $B \subseteq \mathbb{N}$ with $\mathrm{FS}(B)$ monochromatic under $c_{\mathrm{dyad}}$ and every $N \in \mathbb{N}$, $|B \cap [N]| \le \lfloor \lfloor \log_2 N \rfloor / 2 \rfloor + 1$. Equality holds simultaneously for all $N \in \mathbb{N}$ for the infinite set $B_{\mathrm{IP}} = \{4^j : j \in \mathbb{N}_0\}$, which satisfies $c_{\mathrm{dyad}}(\mathrm{FS}(B_{\mathrm{IP}})) = \{0\}$.}
+\item {\itshape For every set $B \subseteq \mathbb{N}$ with $B +_{\neq} B$ monochromatic under $c_{\mathrm{dyad}}$ (in particular, whenever $B + B$ is monochromatic), every element $b_0 \in B$, and every $N \in \mathbb{N}$, $|B \cap [N]| \le b_0 (\lfloor \log_2 N \rfloor + 1)$. Up to the constant factor, the logarithmic order is attained even for unrestricted self-sumsets by the infinite set $B_{\mathrm{sym}} = \{2^{2j + 3} - 1 : j \in \mathbb{N}_0\}$, which satisfies $c_{\mathrm{dyad}}(B_{\mathrm{sym}} + B_{\mathrm{sym}}) = \{1\}$ and $|B_{\mathrm{sym}} \cap [N]| = \lfloor (\lfloor \log_2(N + 1) \rfloor - 1) / 2 \rfloor$ for all $N \ge 7$.}
+\item {\itshape Consequently, for $\mathcal{H}(N) = \lfloor \sqrt{N} \rfloor$, the single $2$-coloring $c_{\mathrm{dyad}}$ forces $|B \cap [N]| < \lfloor \sqrt{N} \rfloor$ for all sufficiently large $N$ on every infinite set $B \subseteq \mathbb{N}$ with $B +_{\neq} B$ (or $B + B$, or $\mathrm{FS}(B)$) monochromatic, whereas no finite $r$-coloring ($r \ge 2$) achieves the eventual bound $\max_{1 \le j \le k} |B_j \cap [N]| < \lfloor \sqrt{N} \rfloor$ on asymmetric monochromatic sumsets $B_1 + \ldots + B_k$ ($k \ge 2$).}
+\end{enumerate}
+
+\subsection{Proof strategy and attribution of classical ingredients}
+
+The proof mixes two classical frameworks, both developed here in self-contained elementary form, with adaptations tailored to arbitrary lower-ratio thresholds.
+
+On the ultrafilter side (Section 3), the associative right-topological semigroup structure $(\beta\mathbb{N}, \oplus)$, the existence of idempotents in nonempty compact Hausdorff right-topological semigroups via Zorn's lemma (due to Ellis \cite{Ellis1958}; see also \cite[Theorem~2.5]{HindmanStrauss2012}), the Galvin-Glazer star-set descent $A^{\star} = \{n \in A : A - n \in p\}$ underlying the ultrafilter proof of Hindman's theorem \cite{Hindman1974} (see \cite[Lemma~4.14 and Theorem~5.8]{HindmanStrauss2012}), and the compact left ideal $\Delta = \{p \in \beta\mathbb{N} : \overline{d}(E) > 0 \text{ for all } E \in p\}$ of positive-upper-density ultrafilters studied in Hindman and Strauss \cite[Chapter~6, Section~6.4]{HindmanStrauss2012} are standard pillars of ultrafilter Ramsey theory. Working with $\Delta$ alone suffices when $\lim_{N \to \infty} \mathcal{H}(N)/N = 0$, because any positive upper density eventually overtakes $\mathcal{H}(N)$ along its own witness scales. When only $\alpha_-(\mathcal{H}) = \liminf_{N \to \infty} \mathcal{H}(N)/N = 0$ is assumed (as for the oscillating function $\mathcal{H}_{\mathrm{fac}}$, where $\mathcal{H}_{\mathrm{fac}}(N)/N = 1$ infinitely often), the scales where $|E \cap [N]|/N$ is bounded below could a priori miss the scales where $\mathcal{H}(N)/N$ is small. To close this gap without loss, we first extract a strictly increasing scale sequence $\mathbf{R} = (R_m)_{m \ge 0}$ with $(m + 1) \mathcal{H}(R_m) < R_m$, restrict upper density strictly to the subsequence $\mathbf{R}$, verify that exact shift stability $|(E - a) \cap [R_m]| \le |E \cap [R_m]| + a$ makes $K_{\mathbf{R}} = \{p \in \beta\mathbb{N} : \overline{d}_{\mathbf{R}}(E) > 0 \text{ for all } E \in p\}$ a nonempty compact right-topological subsemigroup of $(\beta\mathbb{N}, \oplus)$, pick an idempotent $p = p \oplus p \in K_{\mathbf{R}}$, and perform a padded round-robin finite-intersection block extraction across $k$ coordinates directly on the scales $R_m$. Every finite intersection of shifts $A^{\star} - s$ over previously built nonempty partial sums remains in $p \in K_{\mathbf{R}}$, producing fresh blocks $F \subseteq (L, R_m]$ of cardinality exceeding $\mathcal{H}(R_m) + \mathrm{pad}$ while preserving monochromaticity of all nonempty partial sums (and absorbing the bounded translation shift $g_0 \le G$ in the syndetic case).
+
+On the constructive side (Sections 4, 5, and 6), the observation that Borel normality controls intersections of finitely many translates builds on Champernowne's normal-word principle \cite{Champernowne1933} (and parallels the random/ergodic coloring intuition in Hindman \cite{Hindman1982} and Host \cite{Host2019}). Rather than invoking probability spaces or measure-theoretic laws of large numbers, we define $\chi_r$ directly by concatenating $r^{L^2}$ copies of the full length-$L$ base-$r$ lexicon $U_L$ (listed via explicit digit quotients $\lfloor w / r^j \rfloor \bmod r$). Because the stage multiplicity $r^{L^2}$ makes both the cumulative prefix $T_r(L - 1)$ and a single next-stage block $|U_L| = L r^L$ at most $|S_r(L - 1)| / (L - 1)$ for all $L \ge 4$, arbitrary non-contiguous shifted-cylinder patterns obey the uniform two-sided discrepancy bound (1.4) by elementary finite counting alone. Feeding $m$ distinct elements of a second infinite summand into (1.4) bounds $\overline{d}(B_j) \le r^{-m}$ for every $m \ge 0$, forcing $d(B_j) = 0$. For Question 3.3 (Section 5), the negative half replaces ultrafilters by finite intersections of density-$1$ shifts, while the positive half ($\alpha_-(\mathcal{H}) \ge 1$) punctures $\mathbb{N}$ along a super-cubically and dyadically growing stage sequence $M_m$ by removing multiples of $m$ on $[M_m, M_{m + 1})$: the removed set $S$ has density $0$, yet every shifted window $(t, N + t]$ covers a subinterval $[u, N]$ of length at least $N/2$ spanning at most two consecutive stages $m - 1$ and $m$, forcing more than $\max(0, N + 1 - \mathcal{H}(N))$ missing elements from $B_j \cap [N]$. Section 6 proves Theorem 1.7 by dyadic shell decomposition, and Section 7 maps every definition and theorem to its verified Lean 4 counterpart in {\normalfont\texttt{Arxiv260607310.\allowbreak{}lean}} and records numerical illustrations.
+
+\section{Counting Preliminaries and Lower-Ratio Characterizations}
+
+\subsection{Prefix counting and shift inequalities}
+
+For any set $E \subseteq \mathbb{N}_0$ and any $N \in \mathbb{N}_0$, define $\mathrm{cnt}(E, N) = |E \cap [1, N]|$ (with $[1, 0] = \emptyset$, so $\mathrm{cnt}(E, 0) = 0$ and $\mathrm{cnt}(E, N)$ ignores whether $0 \in E$). Immediately $0 \le \mathrm{cnt}(E, N) \le N$, $\mathrm{cnt}(E, N) + \mathrm{cnt}(E^c, N) = N$ (taking complements in $\mathbb{N}_0$), $\mathrm{cnt}(E_1 \cup E_2, N) \le \mathrm{cnt}(E_1, N) + \mathrm{cnt}(E_2, N)$, and for any horizon $L \in \mathbb{N}_0$,
+
+\begin{equation}
+\mathrm{cnt}(E, N) \le L + |E \cap (L, N]|, \tag{2.1}
+\end{equation}
+
+since $E \cap [1, N] \subseteq [1, L] \cup (E \cap (L, N])$. For each $a \in \mathbb{N}_0$, define the pre-shift
+
+\begin{equation}
+E - a = \{m \in \mathbb{N}_0 : m + a \in E\}. \tag{2.2}
+\end{equation}
+
+\par\medskip\noindent\textbf{Lemma 2.1} (Two-sided shift stability)\textbf{.}\ {\itshape For every $E \subseteq \mathbb{N}_0$ and all $a, N \in \mathbb{N}_0$,}
+
+\begin{equation}
+\mathrm{cnt}(E - a, N) \le \mathrm{cnt}(E, N) + a \qquad \text{and} \qquad \mathrm{cnt}(E, N) \le \mathrm{cnt}(E - a, N) + a. \tag{2.3}
+\end{equation}
+
+\begin{proof}
+Partition $P = (E - a) \cap [1, N]$ into $P_1 = \{m \in P : m + a \le N\}$ and $P_2 = \{m \in P : m + a > N\}$. The injective map $m \mapsto m + a$ carries $P_1$ into $E \cap [1, N]$, so $|P_1| \le \mathrm{cnt}(E, N)$, while $P_2 \subseteq (N - a, N]$ has cardinality at most $N - (N - a) \le a$; adding gives the first inequality in (2.3). Similarly, partition $Q = E \cap [1, N]$ into $Q_1 = \{n \in Q : n \ge a + 1\}$ and $Q_2 = \{n \in Q : n \le a\}$: the injective map $n \mapsto n - a$ carries $Q_1$ into $(E - a) \cap [1, N]$, while $Q_2 \subseteq [1, a]$ has size at most $a$, yielding the second inequality.
+\end{proof}
+
+Because $0 \le \mathrm{cnt}(A, N)/N \le 1$ for every $N \in \mathbb{N}_0$ (with $0/0 = 0$), the sequence $N \mapsto \mathrm{cnt}(A, N)/N$ in $\mathbb{R}$ is bounded between $0$ and $1$, so both $\underline{d}(A)$ and $\overline{d}(A)$ in (1.1) are finite reals in $[0, 1]$ without conditional-completeness degeneracies. Whenever $d(A) = \delta$, one has $\underline{d}(A) = \overline{d}(A) = \delta$; conversely, if $\overline{d}(A) = 0$, then for every $\varepsilon > 0$ one has $0 \le \mathrm{cnt}(A, N)/N < \varepsilon$ for all sufficiently large $N$, so $d(A) = 0$.
+
+\subsection{Characterizations of the lower growth ratio}
+
+For any function $\mathcal{H} : \mathbb{N}_0 \to \mathbb{N}_0$ (restricting to $\mathbb{N}$ for all $N \ge 1$), the extended lower growth ratio $\alpha_-(\mathcal{H}) \in [0, \infty]$ is $\liminf_{N \to \infty} \mathcal{H}(N)/N$ computed in $[0, \infty]$.
+
+\textbf{Proposition 2.2} (Archimedean characterizations of $\alpha_-(\mathcal{H})$). \emph{Let $\mathcal{H} : \mathbb{N}_0 \to \mathbb{N}_0$.}
+
+\begin{enumerate}
+\item \emph{One has $\alpha_-(\mathcal{H}) > 0$ if and only if there exist $\delta \in \mathbb{R}$ with $\delta > 0$ and $N_0 \in \mathbb{N}$ such that $\mathcal{H}(N) \ge \delta N$ for all $N \ge N_0$.}
+\item \emph{Equivalently, $\alpha_-(\mathcal{H}) = 0$ if and only if for every $M \in \mathbb{N}$ and every $N_0 \in \mathbb{N}_0$ there exists $N \in \mathbb{N}$ with $N \ge N_0$ and $M \mathcal{H}(N) < N$.}
+\item \emph{One has $\alpha_-(\mathcal{H}) \ge 1$ if and only if for every $c \in \mathbb{R}$ with $c < 1$ there exists $N_0 \in \mathbb{N}$ such that $\mathcal{H}(N) \ge c N$ for all $N \ge N_0$.}
+\end{enumerate}
+
+\begin{proof}
+(1) Suppose $\alpha_-(\mathcal{H}) > 0$ and pick $x \in (0, \alpha_-(\mathcal{H}))$. Choose $m \in \mathbb{N}$ with $1/m \le x$ (take $m = 1$ if $x = \infty$, and choose $k \in \mathbb{N}_0$ with $1/(k + 1) < x$ and set $m = k + 1$ if $x < \infty$). Then $1/(2m) < 1/m \le x < \alpha_-(\mathcal{H})$, so there exists $N_1 \in \mathbb{N}_0$ such that $\mathcal{H}(N)/N > 1/(2m)$ in $[0, \infty]$ for all $N \ge N_1$. Setting $N_0 = \max(N_1, 1)$ and $\delta = 1/(2m) > 0$, every $N \ge N_0$ is finite and positive, so clearing denominators in $[0, \infty]$ yields $N \le 2m \mathcal{H}(N)$ and hence $\mathcal{H}(N) \ge \delta N$ in $\mathbb{R}$. Conversely, if $\mathcal{H}(N) \ge \delta N$ for all $N \ge N_0 \ge 1$ with $\delta > 0$, then $\mathcal{H}(N)/N \ge \delta$ in $[0, \infty]$ for all $N \ge N_0$, whence $\alpha_-(\mathcal{H}) \ge \delta > 0$.
+
+(2) Since $\alpha_-(\mathcal{H}) \ge 0$, we have $\alpha_-(\mathcal{H}) = 0$ if and only if $\alpha_-(\mathcal{H}) \not> 0$. If $\alpha_-(\mathcal{H}) = 0$ and some $M \in \mathbb{N}$, $N_0 \in \mathbb{N}_0$ had $M \mathcal{H}(N) \ge N$ for all $N \ge \max(N_0, 1)$, then (1) with $\delta = 1/M$ would give $\alpha_-(\mathcal{H}) > 0$, a contradiction. Conversely, if for every $M \in \mathbb{N}$ and $N_0$ some $N \ge \max(N_0, 1)$ obeys $M \mathcal{H}(N) < N$, then given any $\delta > 0$ and $N_0 \ge 1$, choosing $M \in \mathbb{N}$ with $M > 1/\delta$ (so $M \delta > 1$) yields $N \ge N_0$ with $M \delta N > N > M \mathcal{H}(N)$, contradicting $\mathcal{H}(N) \ge \delta N$.
+
+(3) If $\alpha_-(\mathcal{H}) \ge 1$ and $c < 1$, the bound $\mathcal{H}(N) \ge c N$ is immediate for all $N \ge 1$ when $c \le 0$; when $0 < c < 1$, we have $c < 1 \le \alpha_-(\mathcal{H})$ in $[0, \infty]$, so $\mathcal{H}(N)/N > c$ for all $N \ge N_1$, giving $\mathcal{H}(N) \ge c N$ for all $N \ge \max(N_1, 1)$. Conversely, assume the condition for all $c < 1$. By density of $[0, \infty]$, it suffices to show $x \le \alpha_-(\mathcal{H})$ for every $x < 1$. This is immediate for $x = 0$; for $0 < x < 1$, $x$ is finite and applying the hypothesis with $c = x < 1$ yields $N_0 \ge 1$ with $\mathcal{H}(N)/N \ge x$ for all $N \ge N_0$, so $x \le \alpha_-(\mathcal{H})$.
+\end{proof}
+
+\section{Subsequence-Density Idempotent Ultrafilters and Monochromatic Partial Sumsets}
+
+\subsection{The compact subsemigroup $K_{\mathbf{R}} \subseteq \beta\mathbb{N}_0$}
+
+Let $\mathbf{R} = (R_m)_{m \ge 0}$ be any strictly increasing sequence in $\mathbb{N}_0$ (so in particular $R_m \ge m$ for all $m \in \mathbb{N}_0$). Say that a subset $E \subseteq \mathbb{N}_0$ has \emph{positive upper density along $\mathbf{R}$}, written $E \in \mathcal{P}(\mathbf{R})$, if there exists $q \in \mathbb{N}$ such that for every $m_0 \in \mathbb{N}_0$ there exists $m \ge m_0$ with $R_m \ge 1$ and $R_m \le q \cdot \mathrm{cnt}(E, R_m)$.
+
+\textbf{Lemma 3.1} (Partition regularity and shift stability of $\mathcal{P}(\mathbf{R})$). \emph{Let $\mathbf{R} = (R_m)_{m \ge 0}$ be strictly increasing.}
+
+\begin{enumerate}
+\item \emph{One has $\mathbb{N}_0 \in \mathcal{P}(\mathbf{R})$ and $\emptyset \notin \mathcal{P}(\mathbf{R})$.}
+\item \emph{If $E_1 \subseteq E_2$ and $E_1 \in \mathcal{P}(\mathbf{R})$, then $E_2 \in \mathcal{P}(\mathbf{R})$.}
+\item \emph{If $E_1 \cup E_2 \in \mathcal{P}(\mathbf{R})$, then $E_1 \in \mathcal{P}(\mathbf{R})$ or $E_2 \in \mathcal{P}(\mathbf{R})$.}
+\item \emph{For every $E \subseteq \mathbb{N}_0$ and $a \in \mathbb{N}_0$, if $E - a \in \mathcal{P}(\mathbf{R})$, then $E \in \mathcal{P}(\mathbf{R})$.}
+\end{enumerate}
+
+\begin{proof}
+(1) For $\mathbb{N}_0$, take $q = 1$ and $m = \max(m_0, 1)$, noting $R_m \ge m \ge 1$ and $\mathrm{cnt}(\mathbb{N}_0, R_m) = R_m$; for $\emptyset$, $\mathrm{cnt}(\emptyset, R_m) = 0$ forbids $1 \le R_m \le q \cdot 0$. Item (2) follows from $\mathrm{cnt}(E_1, R_m) \le \mathrm{cnt}(E_2, R_m)$.
+
+(3) Suppose $E_1 \cup E_2 \in \mathcal{P}(\mathbf{R})$ with witness $q \ge 1$, and assume for contradiction that $E_1, E_2 \notin \mathcal{P}(\mathbf{R})$. Testing $2q \ge 1$ against $E_1 \notin \mathcal{P}(\mathbf{R})$ and $E_2 \notin \mathcal{P}(\mathbf{R})$ yields thresholds $m_1, m_2$ such that $2q \cdot \mathrm{cnt}(E_i, R_m) < R_m$ whenever $m \ge m_i$ and $R_m \ge 1$ ($i = 1, 2$). Choosing $m \ge \max(m_1, m_2)$ with $R_m \ge 1$ and $R_m \le q \cdot \mathrm{cnt}(E_1 \cup E_2, R_m)$ gives
+
+\[
+2 R_m \le 2q \cdot \mathrm{cnt}(E_1 \cup E_2, R_m) \le 2q \cdot \mathrm{cnt}(E_1, R_m) + 2q \cdot \mathrm{cnt}(E_2, R_m) < R_m + R_m = 2 R_m,
+\]
+
+a contradiction.
+
+(4) Let $q \ge 1$ witness $E - a \in \mathcal{P}(\mathbf{R})$. We claim that $2q \ge 1$ witnesses $E \in \mathcal{P}(\mathbf{R})$. Given $m_0 \in \mathbb{N}_0$, apply the hypothesis at $\max(m_0, 2qa + 1)$ to obtain $m \ge \max(m_0, 2qa + 1)$ with $R_m \ge 1$ and $R_m \le q \cdot \mathrm{cnt}(E - a, R_m)$. Then $R_m \ge m \ge 2qa + 1$, so by Lemma 2.1,
+
+\[
+2 R_m \le 2q \cdot \mathrm{cnt}(E - a, R_m) \le 2q \cdot \mathrm{cnt}(E, R_m) + 2qa < 2q \cdot \mathrm{cnt}(E, R_m) + R_m,
+\]
+
+and subtracting $R_m$ gives $R_m \le 2q \cdot \mathrm{cnt}(E, R_m)$ with $m \ge m_0$.
+\end{proof}
+
+Equip the space $\beta\mathbb{N}_0$ of ultrafilters on $\mathbb{N}_0$ with its Stone--\v{C}ech topology generated by the basic clopen sets $\widehat{E} = \{p \in \beta\mathbb{N}_0 : E \in p\}$ ($E \subseteq \mathbb{N}_0$), under which $\beta\mathbb{N}_0$ is compact and Hausdorff, and define ultrafilter addition $p \oplus q \in \beta\mathbb{N}_0$ by
+
+\begin{equation}
+E \in p \oplus q \iff \{n \in \mathbb{N}_0 : E - n \in q\} \in p. \tag{3.1}
+\end{equation}
+
+For all $p, q, r \in \beta\mathbb{N}_0$ and $E \subseteq \mathbb{N}_0$, associativity of addition on $\mathbb{N}_0$ identifies $((E - n) - m) = E - (m + n)$, giving $(p \oplus q) \oplus r = p \oplus (q \oplus r)$. For each fixed $q \in \beta\mathbb{N}_0$ and basic open set $\widehat{E}$, the preimage $\{p \in \beta\mathbb{N}_0 : E \in p \oplus q\} = \widehat{\{n : E - n \in q\}}$ is again basic open, so the left-argument map $p \mapsto p \oplus q$ is continuous. Define the subsequence-density carrier
+
+\begin{equation}
+K_{\mathbf{R}} = \{p \in \beta\mathbb{N}_0 : E \in \mathcal{P}(\mathbf{R}) \text{ for all } E \in p\}. \tag{3.2}
+\end{equation}
+
+Note that every $p \in K_{\mathbf{R}}$ automatically concentrates on $\mathbb{N} = \{n \in \mathbb{N}_0 : n \ge 1\}$: if $\mathbb{N} \notin p$, then $\{0\} = \mathbb{N}^c \in p$, contradicting $\mathrm{cnt}(\{0\}, R_m) = 0$ for all $m$.
+
+\par\medskip\noindent\textbf{Proposition 3.2} (Subsequence-density idempotent existence)\textbf{.}\ {\itshape For every strictly increasing sequence $\mathbf{R} = (R_m)_{m \ge 0}$ in $\mathbb{N}_0$, the set $K_{\mathbf{R}}$ is a nonempty closed subsemigroup of $(\beta\mathbb{N}_0, \oplus)$, and there exists an idempotent ultrafilter $p \in K_{\mathbf{R}}$ with $p \oplus p = p$.}
+
+\begin{proof}
+\emph{Nonemptiness.} Define $\mathcal{F} = \{E \subseteq \mathbb{N}_0 : E^c \notin \mathcal{P}(\mathbf{R})\}$. By Lemma 3.1(1)--(3), $\mathcal{F}$ is a filter on $\mathbb{N}_0$ (since $\mathbb{N}_0^c = \emptyset \notin \mathcal{P}(\mathbf{R})$, $E_1 \subseteq E_2 \implies E_2^c \subseteq E_1^c$, and $(E_1 \cap E_2)^c = E_1^c \cup E_2^c \in \mathcal{P}(\mathbf{R})$ forces $E_1^c \in \mathcal{P}(\mathbf{R})$ or $E_2^c \in \mathcal{P}(\mathbf{R})$), and $\mathcal{F}$ is proper because $\emptyset^c = \mathbb{N}_0 \in \mathcal{P}(\mathbf{R})$ implies $\emptyset \notin \mathcal{F}$. Extending $\mathcal{F}$ to an ultrafilter $p_0 \in \beta\mathbb{N}_0$, every $E \in p_0$ must lie in $\mathcal{P}(\mathbf{R})$ (otherwise $(E^c)^c = E \notin \mathcal{P}(\mathbf{R})$ puts $E^c \in \mathcal{F} \subseteq p_0$, yielding $\emptyset = E \cap E^c \in p_0$), so $p_0 \in K_{\mathbf{R}}$.
+
+\emph{Closedness.} The complement $\beta\mathbb{N}_0 \setminus K_{\mathbf{R}} = \bigcup_{E \notin \mathcal{P}(\mathbf{R})} \widehat{E}$ is a union of basic open sets, so $K_{\mathbf{R}}$ is closed in the compact Hausdorff space $\beta\mathbb{N}_0$.
+
+\emph{Semigroup closure.} Let $p, q \in K_{\mathbf{R}}$ and $E \in p \oplus q$. By (3.1), $\{n \in \mathbb{N}_0 : E - n \in q\} \in p$. Since $p$ is proper, this set contains at least one element $a \in \mathbb{N}_0$. Then $E - a \in q \in K_{\mathbf{R}}$ gives $E - a \in \mathcal{P}(\mathbf{R})$, whence $E \in \mathcal{P}(\mathbf{R})$ by Lemma 3.1(4). Thus $p \oplus q \in K_{\mathbf{R}}$.
+
+\emph{Ellis idempotent extraction} (cf. \cite{Ellis1958}). Let $\mathcal{S}$ be the collection of all nonempty closed subsets $M \subseteq K_{\mathbf{R}}$ satisfying $y_1 \oplus y_2 \in M$ for all $y_1, y_2 \in M$. We have $K_{\mathbf{R}} \in \mathcal{S}$. If $\mathcal{C} \subseteq \mathcal{S}$ is any nonempty chain under $\subseteq$, its intersection $M_* = \bigcap \mathcal{C}$ is a closed subset of $K_{\mathbf{R}}$ closed under $\oplus$, and $\mathcal{C}$ is a downward directed family of nonempty compact closed sets, so $M_*$ is nonempty by compactness; hence $M_* \in \mathcal{S}$ is a lower bound for $\mathcal{C}$. By Zorn's lemma, $\mathcal{S}$ contains an inclusion-minimal element $M$. Fix any $x \in M$ and put $M_x = \{y \oplus x : y \in M\}$. Then $M_x \subseteq M$ is nonempty (containing $x \oplus x$), compact as the image of the compact set $M$ under the continuous map $y \mapsto y \oplus x$ and therefore closed in Hausdorff $\beta\mathbb{N}_0$, and closed under $\oplus$ because $(y_1 \oplus x) \oplus (y_2 \oplus x) = ((y_1 \oplus x) \oplus y_2) \oplus x \in M_x$ by associativity. By minimality of $M$, $M_x = M$, so $x = y_0 \oplus x$ for some $y_0 \in M$. Next put $N_x = \{y \in M : y \oplus x = x\}$. Then $N_x \subseteq M$ is nonempty (containing $y_0$), closed as the intersection of $M$ with the preimage of the closed singleton $\{x\}$ under continuous $y \mapsto y \oplus x$, and closed under $\oplus$ since $y_1, y_2 \in N_x$ implies $(y_1 \oplus y_2) \oplus x = y_1 \oplus (y_2 \oplus x) = y_1 \oplus x = x$. By minimality again, $N_x = M$, so $x \in N_x$, giving $x \oplus x = x$ and $x \in M \subseteq K_{\mathbf{R}}$.
+\end{proof}
+
+\subsection{Padded partial-sumset block extraction and proof of Theorem 1.4}
+
+For an idempotent $p = p \oplus p \in \beta\mathbb{N}_0$ and any set $A \subseteq \mathbb{N}_0$, define the Galvin-Glazer star set $A^{\star} = \{n \in A : A - n \in p\}$ \cite[Lemma~4.14]{HindmanStrauss2012}. If $A \in p$, then $A \in p \oplus p$ gives $\{n : A - n \in p\} \in p$ and hence $A^{\star} \in p$. Furthermore, for every $n \in A^{\star}$, applying the same observation to $A - n \in p$ yields $(A - n)^{\star} \in p$, and associativity gives $m \in (A - n)^{\star} \iff (m + n \in A \text{ and } A - (m + n) \in p) \iff m \in A^{\star} - n$, so $A^{\star} - n \in p$ for every $n \in A^{\star}$.
+
+We isolate a reusable round-robin partial-sumset builder that simultaneously serves Theorem 1.4 and the lower-density-$1$ results of Section 5.
+
+\par\medskip\noindent\textbf{Lemma 3.3} (Round-robin partial-sumset builder)\textbf{.}\ {\itshape Let $k \in \mathbb{N}$, let $U \subseteq \mathbb{N}$, and let $g : \mathbb{N}_0 \times \mathbb{N}_0 \to \mathbb{N}_0$. Suppose that for every round index $t \in \mathbb{N}_0$, every horizon $L \in \mathbb{N}_0$, and every finite subset $S \subseteq U$, there exist $N \in \mathbb{N}$ with $N > L$ and a finite subset $F \subseteq (L, N] \cap U$ such that $x + s \in U$ for all $x \in F$ and $s \in S$, and $|F| > g(t, N)$. Then there exist $k$ pairwise disjoint infinite subsets $B_1, \ldots, B_k \subseteq U$ such that $\sum_{j \in I} b_j \in U$ for every nonempty subset $I \subseteq \{1, \ldots, k\}$ and every choice of $b_j \in B_j$ ($j \in I$), and for each $j \in \{1, \ldots, k\}$ there exists a strictly increasing sequence $(W_{j, t})_{t \ge 0}$ in $\mathbb{N}$ with $\mathrm{cnt}(B_j, W_{j, t}) > g(t, W_{j, t})$ for all $t \in \mathbb{N}_0$.}
+
+\begin{proof}
+We construct by induction a sequence of states $(L_u, P^{(u)})_{u \ge 0}$ with $L_u \in \mathbb{N}_0$ and a $k$-tuple $P^{(u)} = (P^{(u)}_1, \ldots, P^{(u)}_k)$ of pairwise disjoint finite subsets of $U \cap [1, L_u]$ obeying the partial-sum invariant: for every nonempty $I \subseteq \{1, \ldots, k\}$ and every tuple $(b_j)_{j \in I} \in \prod_{j \in I} P^{(u)}_j$, one has $\sum_{j \in I} b_j \in U$. At $u = 0$, set $L_0 = 0$ and $P^{(0)}_j = \emptyset$ for all $j$; the invariant holds vacuously.
+
+For the step $u \to u + 1$, write $u = t k + (j_0 - 1)$ with $t = \lfloor u / k \rfloor \in \mathbb{N}_0$ and $j_0 = (u \bmod k) + 1 \in \{1, \ldots, k\}$. Form the finite set of existing complementary partial sums
+
+\[
+S_u = \left\{ \sum_{j \in I'} b_j : \emptyset \neq I' \subseteq \{1, \ldots, k\} \setminus \{j_0\},\, b_j \in P^{(u)}_j \text{ for } j \in I' \right\}.
+\]
+
+By the induction hypothesis, $S_u \subseteq U$. Applying the hypothesis of the lemma to $(t, L_u, S_u)$ produces $L_{u + 1} > L_u$ ($L_{u + 1} \ge 1$) and a finite set $F_u \subseteq (L_u, L_{u + 1}] \cap U$ with $F_u + S_u \subseteq U$ and $|F_u| > g(t, L_{u + 1})$. Set $P^{(u + 1)}_{j_0} = P^{(u)}_{j_0} \cup F_u$ and $P^{(u + 1)}_j = P^{(u)}_j$ for $j \neq j_0$. Every element of $P^{(u + 1)}_j$ lies in $U \cap [1, L_{u + 1}]$, and pairwise disjointness persists because $F_u \subseteq (L_u, L_{u + 1}]$ is disjoint from every $P^{(u)}_j \subseteq [1, L_u]$. To verify the partial-sum invariant for a nonempty $I \subseteq \{1, \ldots, k\}$ and $b_j \in P^{(u + 1)}_j$ ($j \in I$), the sum lies in $U$ by the induction hypothesis unless $j_0 \in I$ and $b_{j_0} \in F_u$. In that case put $I' = I \setminus \{j_0\}$: if $I' = \emptyset$, the sum is $b_{j_0} \in F_u \subseteq U$; if $I' \neq \emptyset$, then $s = \sum_{j \in I'} b_j \in S_u$ and the sum is $b_{j_0} + s \in F_u + S_u \subseteq U$.
+
+Finally set $B_j = \bigcup_{u \ge 0} P^{(u)}_j \subseteq U$ for $1 \le j \le k$. Because $P^{(u)}_j \subseteq P^{(u + 1)}_j$ for all $u$, the sets $B_1, \ldots, B_k$ inherit pairwise disjointness and the full nonempty partial-sum property (any finite choice $b_j \in B_j$, $j \in I$, lies in $P^{(u_{\max})}_j$ at a single common stage $u_{\max}$). For each $j \in \{1, \ldots, k\}$ and $t \in \mathbb{N}_0$, setting $u(j, t) = t k + (j - 1)$ and $W_{j, t} = L_{u(j, t) + 1} \ge 1$ gives a strictly increasing sequence (since $L_0 < L_1 < \ldots$) with $F_{u(j, t)} \subseteq B_j \cap [1, W_{j, t}]$ and $\mathrm{cnt}(B_j, W_{j, t}) \ge |F_{u(j, t)}| > g(t, W_{j, t}) \ge 0$. In particular each $F_{u(j, t)}$ contains an element strictly greater than $L_{u(j, t)} \ge u(j, t) \ge t$, so $B_j$ is unbounded and therefore infinite.
+\end{proof}
+
+\par\medskip\noindent\textbf{Lemma 3.4} (Padded block extraction along $\mathbf{R}$)\textbf{.}\ {\itshape Let $\mathcal{H} : \mathbb{N}_0 \to \mathbb{N}_0$, let $\mathbf{R} = (R_m)_{m \ge 0}$ be strictly increasing with $R_m \ge 1$ and $(m + 1) \mathcal{H}(R_m) < R_m$ for all $m \in \mathbb{N}_0$, and let $E \in \mathcal{P}(\mathbf{R})$. For every $\mathrm{pad}, L \in \mathbb{N}_0$, there exist $N \in \mathbb{N}$ with $N > L$ and a finite subset $F \subseteq (L, N] \cap E$ with $|F| > \mathcal{H}(N) + \mathrm{pad}$.}
+
+\begin{proof}
+Let $q \in \mathbb{N}$ witness $E \in \mathcal{P}(\mathbf{R})$, and set $m_0 = \max(2q, 2q(L + \mathrm{pad} + 1) + 1)$. Choose $m \ge m_0$ with $R_m \ge 1$ and $R_m \le q \cdot \mathrm{cnt}(E, R_m)$. Since $m + 1 > m \ge 2q$, we have $2q \mathcal{H}(R_m) \le (m + 1) \mathcal{H}(R_m) < R_m$, while $R_m \ge m \ge 2q(L + \mathrm{pad} + 1) + 1$ gives both $R_m > L$ and $2q(L + \mathrm{pad} + 1) < R_m$. Adding yields
+
+\[
+2q \bigl(\mathcal{H}(R_m) + \mathrm{pad} + L + 1\bigr) < 2 R_m \le 2q \cdot \mathrm{cnt}(E, R_m).
+\]
+
+Dividing by $2q > 0$ gives $\mathcal{H}(R_m) + \mathrm{pad} + L + 1 \le \mathrm{cnt}(E, R_m)$. Combined with (2.1), the finite set $F = E \cap (L, R_m]$ satisfies $|F| \ge \mathrm{cnt}(E, R_m) - L \ge \mathcal{H}(R_m) + \mathrm{pad} + 1 > \mathcal{H}(R_m) + \mathrm{pad}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1.4]
+Since $\alpha_-(\mathcal{H}) = 0$, Proposition 2.2(2) allows us to choose inductively $R_0 \ge 1$ with $1 \cdot \mathcal{H}(R_0) < R_0$ and, given $R_m$, an integer $R_{m + 1} \ge R_m + 1$ with $(m + 2) \mathcal{H}(R_{m + 1}) < R_{m + 1}$. Then $\mathbf{R} = (R_m)_{m \ge 0}$ is strictly increasing with $R_m \ge 1$ and $(m + 1) \mathcal{H}(R_m) < R_m$ for all $m$. By Proposition 3.2, fix an idempotent ultrafilter $p = p \oplus p \in K_{\mathbf{R}}$.
+
+Given any set $A \in p$ and any $\mathrm{pad} \in \mathbb{N}_0$, put $A_+ = A \cap \mathbb{N} \in p$ and $U = (A_+)^{\star} \in p$; then $U \subseteq A_+ \subseteq \mathbb{N}$ and $U \subseteq A$. For any finite $S \subseteq U$, the set $E = U \cap \bigcap_{s \in S} (U - s)$ is a finite intersection of members of $p$ (since $U - s \in p$ for every $s \in U$), so $E \in p$ and hence $E \in \mathcal{P}(\mathbf{R})$. Applying Lemma 3.4 to $E$ fulfills the hypothesis of Lemma 3.3 with $g(t, N) = \mathcal{H}(N) + \mathrm{pad}$, producing pairwise disjoint infinite sets $B_1, \ldots, B_k \subseteq U \subseteq A \cap \mathbb{N}$ with all nonempty partial sums in $U \subseteq A$ and infinitely many $N \in \mathbb{N}$ satisfying $\mathrm{cnt}(B_j, N) > \mathcal{H}(N) + \mathrm{pad}$ for each $j$.
+
+(1) For an $r$-coloring $c : \mathbb{N}_0 \to \{0, \ldots, r - 1\}$ ($r \ge 1$), the finite partition $\mathbb{N}_0 = \bigcup_{a = 0}^{r - 1} c^{-1}(a)$ belongs to the ultrafilter $p$, so $c^{-1}(a) \in p$ for some color $a$ (otherwise every $(c^{-1}(a))^c \in p$ and their finite intersection $\emptyset$ would lie in $p$). Applying the preceding paragraph to $A = c^{-1}(a)$ with $\mathrm{pad} = 0$ yields (1.3) and infinitely many $N \in \mathbb{N}$ with $|B_j \cap [N]| > \mathcal{H}(N)$ for every $j$.
+
+(2) Let $A \subseteq \mathbb{N}$ be syndetic with gap bound $G \in \mathbb{N}_0$. Every $n \in \mathbb{N}$ lies in $A - g$ for some $g \in \{0, \ldots, G\}$, so $\bigcup_{g = 0}^G (A - g) \supseteq \mathbb{N} \in p$, and finite partition regularity of $p$ furnishes $g_0 \in \{0, \ldots, G\}$ with $A - g_0 \in p$. Apply the general construction to $A - g_0$ with $\mathrm{pad} = g_0$ to obtain infinite sets $B'_1, \ldots, B'_k \subseteq \mathbb{N}$ such that $\sum_{j = 1}^k b'_j \in A - g_0$ whenever $b'_j \in B'_j$, and $\{N \in \mathbb{N} : \mathrm{cnt}(B'_j, N) > \mathcal{H}(N) + g_0\}$ is infinite for each $j$. Set $B_1 = B'_1 + g_0 = \{y + g_0 : y \in B'_1\} \subseteq \mathbb{N}$ and $B_j = B'_j$ for $2 \le j \le k$. Each $B_j$ is infinite, and for every $(b_1, \ldots, b_k) \in B_1 \times \ldots \times B_k$ with $b_1 = b'_1 + g_0$ we have $b_1 + b_2 + \ldots + b_k = (b'_1 + b_2 + \ldots + b_k) + g_0 \in A$. For $j \ge 2$, $\mathrm{cnt}(B_j, N) = \mathrm{cnt}(B'_j, N) > \mathcal{H}(N) + g_0 \ge \mathcal{H}(N)$ infinitely often. For $j = 1$, note that $B_1 - g_0 = B'_1$ by cancellation of $+ g_0$, so Lemma 2.1 yields $\mathrm{cnt}(B'_1, N) \le \mathrm{cnt}(B_1, N) + g_0$; thus every $N \in \mathbb{N}$ with $\mathrm{cnt}(B'_1, N) > \mathcal{H}(N) + g_0$ satisfies $\mathrm{cnt}(B_1, N) > \mathcal{H}(N)$.
+\end{proof}
+
+\section{Explicit Balanced Borel-Normal Words and the Question 3.4 Dichotomy}
+
+\subsection{Construction and single-block digit counting}
+
+Fix an integer base $r \ge 2$. For each word length $L \in \mathbb{N}$, define the block length, repetition factor, stage length, and cumulative stage offset by
+
+\begin{equation}
+b_r(L) = L r^L, \qquad R_r(L) = r^{L^2}, \qquad \ell_r(L) = R_r(L) b_r(L) = L r^{L^2 + L}, \qquad T_r(L) = \sum_{i = 1}^{L - 1} \ell_r(i). \tag{4.1}
+\end{equation}
+
+Thus $T_r(1) = 0$, $T_r(L + 1) = T_r(L) + \ell_r(L)$ for all $L \ge 1$, and $L \mapsto T_r(L)$ is strictly increasing on $\mathbb{N}$ with $T_r(L) \ge L - 1$ (since $\ell_r(i) \ge 1$ for every $i \ge 1$). Consequently, every $n \in \mathbb{N}_0$ satisfies $T_r(1) = 0 \le n < n + 1 \le T_r(n + 2)$, so there is a unique stage index $L = \sigma_r(n) \in \mathbb{N}$ (computed recursively in at most $n + 1$ steps) with $T_r(L) \le n < T_r(L + 1)$. Writing $\mathrm{off} = (n - T_r(L)) \bmod b_r(L)$, we define the explicit base-$r$ word $\chi_r : \mathbb{N}_0 \to \{0, \ldots, r - 1\}$ by
+
+\begin{equation}
+\chi_r(n) = \left\lfloor \frac{\lfloor \mathrm{off} / L \rfloor}{r^{\mathrm{off} \bmod L}} \right\rfloor \bmod r. \tag{4.2}
+\end{equation}
+
+By construction $0 \le \chi_r(n) < r$ for all $n \in \mathbb{N}_0$. Whenever $L \ge 1$, $0 \le s < R_r(L)$, $0 \le w < r^L$, and $0 \le j < L$, we have $w L + j < L r^L = b_r(L)$ and $s b_r(L) + w L + j < \ell_r(L)$, so $n = T_r(L) + s b_r(L) + w L + j$ has $\sigma_r(n) = L$, $\mathrm{off} = w L + j$, $\lfloor \mathrm{off} / L \rfloor = w$, and $\mathrm{off} \bmod L = j$, giving
+
+\begin{equation}
+\chi_r\bigl(T_r(L) + s b_r(L) + w L + j\bigr) = \bigl\lfloor w / r^j \bigr\rfloor \bmod r. \tag{4.3}
+\end{equation}
+
+\par\medskip\noindent\textbf{Lemma 4.1} (Exact base-$r$ digit pinning)\textbf{.}\ {\itshape For all $r \ge 2$, $L \in \mathbb{N}_0$, finite subsets $S \subseteq [0, L)$, and maps $v : S \to \{0, \ldots, r - 1\}$,}
+
+\begin{equation}
+\bigl|\{w \in [0, r^L) : \lfloor w / r^i \rfloor \bmod r = v(i) \text{ for all } i \in S\}\bigr| = r^{L - |S|}. \tag{4.4}
+\end{equation}
+
+\begin{proof}
+Induct on $L$. For $L = 0$, $S = \emptyset$ and both sides equal $1$. For $L + 1$, put $S' = S \setminus \{L\} \subseteq [0, L)$. Euclidean division by $r^L$ establishes a bijection $(q, d) \in [0, r) \times [0, r^L) \leftrightarrow w = q r^L + d \in [0, r^{L + 1})$, under which $\lfloor w / r^L \rfloor \bmod r = q$ and, for every $i < L$, $\lfloor w / r^i \rfloor \bmod r = (q r^{L - i} + \lfloor d / r^i \rfloor) \bmod r = \lfloor d / r^i \rfloor \bmod r$ since $r \mid r^{L - i}$. Hence the constrained set corresponds bijectively to $Q \times D$, where $D$ is the $S'$-constrained subset of $[0, r^L)$ (of size $r^{L - |S'|}$ by the induction hypothesis) and $Q = \{v(L)\}$ (size $1$) if $L \in S$, whereas $Q = [0, r)$ (size $r$) if $L \notin S$. In the first case $|S| = |S'| + 1$ and $1 \cdot r^{L - |S'|} = r^{L + 1 - |S|}$; in the second case $S' = S$ with $|S| \le L$ and $r \cdot r^{L - |S|} = r^{L + 1 - |S|}$.
+\end{proof}
+
+Fix now $m \in \mathbb{N}_0$, an injective tuple of shifts $(s_1, \ldots, s_m) \in \mathbb{N}_0^m$ with $\max_{1 \le u \le m} s_u \le D$ (interpreting this vacuously when $m = 0$), and digits $(a_1, \ldots, a_m) \in \{0, \ldots, r - 1\}^m$. For $0 \le \alpha \le \beta$, write $H(\alpha, \beta)$ for the number of $n \in [\alpha, \beta)$ such that $\chi_r(n + s_u) = a_u$ for all $1 \le u \le m$.
+
+\par\medskip\noindent\textbf{Lemma 4.2} (Two-sided multi-block cylinder estimate)\textbf{.}\ {\itshape If $D < L$ and $0 \le q \le R_r(L)$, then}
+
+\begin{equation}
+q (L - D) r^{L - m} \le H\bigl(T_r(L), T_r(L) + q b_r(L)\bigr) \le q \bigl((L - D) r^{L - m} + D r^L\bigr). \tag{4.5}
+\end{equation}
+
+\begin{proof}
+By additivity across the $q$ disjoint blocks $[T_r(L) + s b_r(L), T_r(L) + (s + 1) b_r(L))$ for $0 \le s < q$, it suffices to prove the bounds for a single block $s < R_r(L)$. Parametrizing that block by $(j, w) \in [0, L) \times [0, r^L) \mapsto n = T_r(L) + s b_r(L) + w L + j$, split $j \in [0, L)$ into the interior offsets $0 \le j < L - D$ and the boundary offsets $L - D \le j < L$. For each interior offset $j < L - D$, every shifted index satisfies $j + s_u \le j + D < L$, so $n + s_u = T_r(L) + s b_r(L) + w L + (j + s_u)$ remains inside the same sub-block $(L, s, w)$ and equals $\lfloor w / r^{j + s_u} \rfloor \bmod r$ by (4.3). By injectivity of $u \mapsto s_u$, the set $S_j = \{j + s_1, \ldots, j + s_m\} \subseteq [0, L)$ has size $m$, so Lemma 4.1 yields exactly $r^{L - m}$ valid choices of $w \in [0, r^L)$ for each of the $L - D$ interior offsets, contributing $(L - D) r^{L - m}$ in total. Each of the $D$ boundary offsets $j \in [L - D, L)$ contributes between $0$ and $r^L$ valid choices of $w$, adding between $0$ and $D r^L$.
+\end{proof}
+
+\subsection{Stage-ratio bounds and proofs of Theorems 1.5 and 1.3}
+
+\par\medskip\noindent\textbf{Lemma 4.3} (Prefix and block negligible-tail bounds)\textbf{.}\ {\itshape For all integers $r \ge 2$ and $L \ge 4$,}
+
+\begin{equation}
+T_r(L - 1) \cdot (L - 1) \le \ell_r(L - 1) \qquad \text{and} \qquad b_r(L) \cdot (L - 1) \le \ell_r(L - 1). \tag{4.6}
+\end{equation}
+
+\begin{proof}
+First observe by induction that $(k - 1) k \le r^{2k}$ for all $k \ge 3$: at $k = 3$ we have $2 \cdot 3 = 6 \le 64 = 2^6 \le r^6$, and for $k \ge 3$ we have $k (k + 1) \le 4 (k - 1) k \le r^2 \cdot r^{2k} = r^{2(k + 1)}$ since $k + 1 \le 4(k - 1)$ and $r^2 \ge 4$. For every $1 \le i \le L - 2$, $\ell_r(i) = i r^{i^2 + i} \le (L - 1) r^{(L - 2)^2 + (L - 2)}$, so summing over the $L - 2$ indices $i \in [1, L - 1)$ and applying $(L - 2)(L - 1) \le r^{2(L - 1)}$ (valid since $L - 1 \ge 3$) gives
+
+\[
+T_r(L - 1) (L - 1) \le (L - 1) r^{(L - 2)^2 + (L - 2)} \cdot (L - 2)(L - 1) \le (L - 1) r^{(L - 2)^2 + (L - 2) + 2(L - 1)} = \ell_r(L - 1),
+\]
+
+using $(L - 2)^2 + (L - 2) + 2(L - 1) = (L - 1)^2 + (L - 1)$. Second, $n \le r^n$ for all $n \in \mathbb{N}_0$ by induction, and for $L \ge 4$ we have $L \le L(L - 2)$, whence $L \le r^L \le r^{L(L - 2)}$. Since $(L - 1)^2 + (L - 1) = L + L(L - 2)$, we obtain $b_r(L)(L - 1) = (L - 1) r^L \cdot L \le (L - 1) r^{L + L(L - 2)} = \ell_r(L - 1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1.5]
+(1) Let $L \ge \max(D + 2, 4)$ and $T_r(L) \le N < T_r(L + 1)$. Injectivity of $(s_1, \ldots, s_m)$ into $[0, D]$ gives $m \le D + 1 \le L - 1 < L$, so $r^{K - m} = r^K p$ for $K \in \{L - 1, L\}$, where $p = r^{-m} \in (0, 1]$. Put $q = \lfloor (N - T_r(L)) / b_r(L) \rfloor$; since $N - T_r(L) < \ell_r(L) = R_r(L) b_r(L)$, we have $0 \le q < R_r(L)$. Split $[0, N)$ at $T_r(L - 1) \le T_r(L) \le T_q \le N$, where $T_q = T_r(L) + q b_r(L)$:
+
+\[
+H(0, N) = H\bigl(0, T_r(L - 1)\bigr) + H\bigl(T_r(L - 1), T_r(L)\bigr) + H\bigl(T_r(L), T_q\bigr) + H(T_q, N).
+\]
+
+Write $S_1 = \ell_r(L - 1)$ and $S_2 = q b_r(L)$, so $N = T_r(L - 1) + S_1 + S_2 + (N - T_q)$ with $N \ge S_1 > 0$ and $N - T_q < b_r(L)$. Applying Lemma 4.2 to the full stage $[T_r(L - 1), T_r(L))$ (as $D < L - 1$) and the $q$ complete blocks $[T_r(L), T_q)$ (as $D < L$, with $D/L \le D/(L - 1)$) gives
+
+\[
+\left(p - \frac{D}{L - 1}\right) S_i \le H_i \le \left(p + \frac{D}{L - 1}\right) S_i \qquad (i = 1, 2),
+\]
+
+because $(L - 1 - D) p = (L - 1)(p - Dp/(L - 1)) \ge (L - 1)(p - D/(L - 1))$ (as $p \le 1$) and $(L - 1 - D) p + D \le (L - 1) p + D = (L - 1)(p + D/(L - 1))$ (as $Dp \ge 0$), and analogously at length $L$. Meanwhile $0 \le H(0, T_r(L - 1)) \le T_r(L - 1) \le N/(L - 1)$ and $0 \le H(T_q, N) \le N - T_q \le b_r(L) \le N/(L - 1)$ by Lemma 4.3 and $S_1 \le N$. Using $S_1 + S_2 \le N$, we deduce
+
+\[
+H(0, N) - p N \le T_r(L - 1) + \frac{D}{L - 1} (S_1 + S_2) + b_r(L) \le \frac{D + 2}{L - 1} N,
+\]
+
+and, since $p (N - S_1 - S_2) \le N - S_1 - S_2 = T_r(L - 1) + (N - T_q) \le 2 N/(L - 1)$,
+
+\[
+p N - H(0, N) \le p (N - S_1 - S_2) + \frac{D}{L - 1} (S_1 + S_2) \le \frac{D + 2}{L - 1} N.
+\]
+
+Dividing both inequalities by $N > 0$ yields (1.4).
+
+(2) Let $E = \{n \in \mathbb{N} : \chi_r(n + s_u) = a_u \text{ for all } 1 \le u \le m\}$ and $D = \max(\{0\} \cup \{s_1, \ldots, s_m\})$. Since $[1, N]$ and $[0, N)$ differ only at the two endpoints $0$ and $N$, $|\mathrm{cnt}(E, N) - H(0, N)| \le 1$ for every $N \ge 1$. Given $\varepsilon > 0$, pick $K_1, K_2 \in \mathbb{N}_0$ with $K_1 > 2(D + 2)/\varepsilon$ and $K_2 > 2/\varepsilon$, and set $L_0 = \max(D + 2, 4, K_1 + 2)$ and $N_0 = \max(T_r(L_0), K_2 + 1)$. For any $N \ge N_0$, its stage $L = \sigma_r(N)$ satisfies $L \ge L_0$ (as $T_r(L + 1) > N \ge T_r(L_0)$), so (1.4) and the triangle inequality give
+
+\[
+\left| \frac{\mathrm{cnt}(E, N)}{N} - r^{-m} \right| \le \frac{1}{N} + \frac{D + 2}{L - 1} < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\]
+
+Thus $d(E) = r^{-m}$. Taking $m = 1$ and $s_1 = 0$ shows that $\{n \in \mathbb{N} : \chi_r(n) = a\}$ has natural density (and hence lower natural density) $1/r$ for every $0 \le a < r$.
+
+(3) First consider a pair of sets $B, C \subseteq \mathbb{N}$ with $C$ infinite and $\chi_r(b + d) = a$ for all $b \in B$, $d \in C$. For every $m \in \mathbb{N}_0$, choose $m$ distinct elements $s_1, \ldots, s_m \in C$. Then $B \subseteq E_m = \{n \in \mathbb{N} : \chi_r(n + s_u) = a \text{ for all } 1 \le u \le m\}$, so $\overline{d}(B) \le \overline{d}(E_m) = d(E_m) = r^{-m}$ by Item 2. Given any $\varepsilon > 0$, choosing $m > 1/\varepsilon$ gives $r^{-m} \le m^{-1} < \varepsilon$ (since $r^m \ge m$ for $r \ge 2$), so $0 \le \overline{d}(B) = 0$ and therefore $d(B) = 0$. For general $k \ge 2$ and infinite $B_1, \ldots, B_k \subseteq \mathbb{N}$ with $\chi_r(B_1 + \ldots + B_k) = \{a\}$, fix any coordinate $j_0 \in \{1, \ldots, k\}$, choose $j_1 \neq j_0$, pick one element $b_j^* \in B_j$ for each $j \notin \{j_0, j_1\}$, and put $w = \sum_{j \notin \{j_0, j_1\}} b_j^*$ and $C = B_{j_1} + w$. Then $C$ is infinite and $\chi_r(b + d) = a$ for all $b \in B_{j_0}$ and $d \in C$, so $\overline{d}(B_{j_0}) = 0$ and $d(B_{j_0}) = 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1.3 and the factorial step sharpness]
+Let $r \ge 2$, $k \ge 2$, and $\mathcal{H} : \mathbb{N}_0 \to \mathbb{N}_0$. If Assertion 1 holds for some $r$-coloring $c$, we must have $\alpha_-(\mathcal{H}) > 0$: otherwise $\alpha_-(\mathcal{H}) = 0$, and Theorem 1.4(1) supplies infinite sets $B_1, \ldots, B_k \subseteq \mathbb{N}$ with $B_1 + \ldots + B_k$ monochromatic under $c$ and $|B_1 \cap [N]| > \mathcal{H}(N)$ for infinitely many $N \in \mathbb{N}$, contradicting any eventual threshold $N_0$. Conversely, if $\alpha_-(\mathcal{H}) > 0$, pick $\delta > 0$ and $N_1 \ge 1$ with $\mathcal{H}(N) \ge \delta N$ for all $N \ge N_1$ by Proposition 2.2(1), and take $c = \chi_r$. For any infinite sets $B_1, \ldots, B_k \subseteq \mathbb{N}$ with $B_1 + \ldots + B_k$ monochromatic under $\chi_r$, Theorem 1.5(3) gives $d(B_j) = 0$ for each $1 \le j \le k$, so there exists $M_j$ with $|B_j \cap [N]| / N < \delta$ for all $N \ge M_j$. Setting $N_0 = \max(N_1, M_1, \ldots, M_k) \ge 1$, every $N \ge N_0$ and every $j$ satisfy $|B_j \cap [N]| < \delta N \le \mathcal{H}(N)$.
+
+For $r = k = 2$, encoding $2$-colorings equivalently as maps to $\{\mathrm{false}, \mathrm{true}\}$ yields the exact criterion for Question 3.4. Since $\mathcal{H}_1(N) = \lfloor \sqrt{N} \rfloor$ is positive on $\mathbb{N}$, non-decreasing, and unbounded ($\mathcal{H}_1(b^2) = b$), and satisfies $M \mathcal{H}_1(K^2) = M K < K^2$ for $K = \max(M + 1, N_0)$ (so $\alpha_-(\mathcal{H}_1) = 0$ by Proposition 2.2(2)), Question 3.4 is false.
+
+Finally, for $N \in \mathbb{N}$, let $m \in \mathbb{N}_0$ be the unique index with $(m + 1)! \le N < (m + 2)!$ and set $\mathcal{H}_{\mathrm{fac}}(N) = (m + 1)!$. Then $1 \le \mathcal{H}_{\mathrm{fac}}(N) \le N$ for all $N \ge 1$, $\mathcal{H}_{\mathrm{fac}}$ is non-decreasing and unbounded ($\mathcal{H}_{\mathrm{fac}}((b + 1)!) = (b + 1)! \ge b$), and $\mathcal{H}_{\mathrm{fac}}(N)/N \le 1$ with equality along the unbounded sequence $N = (m + 1)!$, so $\limsup_{N \to \infty} \mathcal{H}_{\mathrm{fac}}(N)/N = 1$. On the other hand, given $M \in \mathbb{N}$ and $N_0 \in \mathbb{N}_0$, setting $m = \max(M, N_0) \ge 1$ and $N = (m + 2)! - 1 = (m + 2)(m + 1)! - 1$ gives $(m + 1)! \le N < (m + 2)!$ (as $(m + 1)! \ge 2$), $N \ge N_0$, and $M \mathcal{H}_{\mathrm{fac}}(N) = M (m + 1)! \le m (m + 1)! < (m + 2)(m + 1)! - 1 = N$. Hence $\alpha_-(\mathcal{H}_{\mathrm{fac}}) = 0$ by Proposition 2.2(2), so $\mathcal{H}_{\mathrm{fac}}$ fails Assertion 1 of Theorem 1.3 for every $r \ge 2$ and $k \ge 2$.
+\end{proof}
+
+\section{Lower-Density-One Sumsets, Question 3.3, and the Three-Phase Law}
+
+\subsection{Density-one shift intersections and the negative regime $\alpha_-(\mathcal{H}) < 1$}
+
+By the complement relation $\mathrm{cnt}(E, N) + \mathrm{cnt}(E^c, N) = N$, a set $E \subseteq \mathbb{N}_0$ satisfies $\underline{d}(E) = 1$ if and only if for every $M \in \mathbb{N}$ there exists $N_0 \in \mathbb{N}$ such that $M \cdot \mathrm{cnt}(E^c, N) < N$ for all $N \ge N_0$. This class is closed under binary intersections (given $M$, apply the condition at $2M$ to $E_1$ and $E_2$ and use $(E_1 \cap E_2)^c = E_1^c \cup E_2^c$) and under pre-shifts $E - a$ (given $M$, apply the condition at $2M$ to $E$ to obtain $N_1$, note $(E - a)^c = E^c - a$, and use Lemma 2.1 to get $2M \cdot \mathrm{cnt}(E^c - a, N) \le 2M \cdot \mathrm{cnt}(E^c, N) + 2Ma < 2N$ for all $N \ge \max(N_1, 2Ma + 1)$). By induction on $|S|$, for every $A$ with $\underline{d}(A) = 1$ and every finite $S \subseteq \mathbb{N}_0$, the intersection $E_S = A \cap \bigcap_{s \in S} (A - s)$ again satisfies $\underline{d}(E_S) = 1$.
+
+\par\medskip\noindent\textbf{Proposition 5.1} (Universal $\overline{d} = 1$ extraction and failure below $\alpha_- = 1$)\textbf{.}\ {\itshape Let $A \subseteq \mathbb{N}$ satisfy $\underline{d}(A) = 1$.}
+
+\begin{enumerate}
+\item {\itshape For every $k \in \mathbb{N}$, there exist pairwise disjoint infinite sets $B_1, \ldots, B_k \subseteq A$ such that every nonempty partial sum $\sum_{j \in I} b_j$ ($b_j \in B_j$, $\emptyset \neq I \subseteq \{1, \ldots, k\}$) lies in $A$ and $\overline{d}(B_j) = 1$ for all $1 \le j \le k$.}
+\item {\itshape For every $k \in \mathbb{N}$ and every $\mathcal{H} : \mathbb{N}_0 \to \mathbb{N}_0$ with $\alpha_-(\mathcal{H}) < 1$, there exist infinite sets $B_1, \ldots, B_k \subseteq \mathbb{N}$ with $B_1 + \ldots + B_k \subseteq A$ and $\{N \in \mathbb{N} : |B_j \cap [N]| > \mathcal{H}(N)\}$ infinite for all $1 \le j \le k$.}
+\end{enumerate}
+
+\begin{proof}
+(1) Apply Lemma 3.3 with $U = A$ and $g(t, N) = N - \lfloor N / (t + 2) \rfloor$. Given $(t, L, S)$, put $E = A \cap \bigcap_{s \in S} (A - s)$ and $M = 2(t + 2)$, choose $N_0 \ge 1$ with $M \cdot \mathrm{cnt}(E^c, N') < N'$ for all $N' \ge N_0$, and set $N = \max(N_0, M(L + 2) + 1) > L$. Then $M(\mathrm{cnt}(E^c, N) + L + 2) < 2N \le 2(t + 2)(\lfloor N / (t + 2) \rfloor + 1) = M(\lfloor N / (t + 2) \rfloor + 1)$, so $\mathrm{cnt}(E^c, N) + L + 1 \le \lfloor N / (t + 2) \rfloor$, and $F = E \cap (L, N]$ satisfies $|F| \ge N - \mathrm{cnt}(E^c, N) - L > N - \lfloor N / (t + 2) \rfloor = g(t, N)$ as well as $F \subseteq A$ and $F + S \subseteq A$. The resulting pairwise disjoint infinite sets $B_1, \ldots, B_k \subseteq A$ obey $\mathrm{cnt}(B_j, W_{j, t}) > W_{j, t} - \lfloor W_{j, t} / (t + 2) \rfloor$, so $\mathrm{cnt}(B_j, W_{j, t}) / W_{j, t} \ge 1 - 1/(t + 2)$ along the strictly increasing sequence $W_{j, t}$, forcing $\overline{d}(B_j) = 1$.
+
+(2) Since $\alpha_-(\mathcal{H}) \not\ge 1$, Proposition 2.2(3) fails at some $c < 1$; choosing $M \in \mathbb{N}$ with $M > 1/(1 - c)$ (so $c < 1 - 1/M$), there exist arbitrarily large $N \in \mathbb{N}$ with $M \mathcal{H}(N) < (M - 1) N$. Apply Lemma 3.3 with $U = A$ and $g(t, N) = \mathcal{H}(N)$: given $(L, S)$, put $E = A \cap \bigcap_{s \in S} (A - s)$, choose $N_1 \ge 1$ with $2M \cdot \mathrm{cnt}(E^c, N') < N'$ for all $N' \ge N_1$, and pick $N \ge \max(N_1, 2M(L + 1) + 1)$ with $N \ge 1$ and $M \mathcal{H}(N) < (M - 1) N$. Then
+
+\[
+2M \bigl(\mathcal{H}(N) + \mathrm{cnt}(E^c, N) + L + 1\bigr) < 2(M - 1) N + N + N = 2M N,
+\]
+
+so $\mathcal{H}(N) + \mathrm{cnt}(E^c, N) + L + 1 < N$, and $F = E \cap (L, N]$ yields $|F| \ge N - \mathrm{cnt}(E^c, N) - L > \mathcal{H}(N)$. Lemma 3.3 delivers the required sets $B_1, \ldots, B_k$.
+\end{proof}
+
+\subsection{Dyadic stage-progression complements and proof of Theorem 1.6}
+
+For any integers $m \ge 1$, $a \ge 1$, and $b \ge 0$, the exact count of multiples of $m$ in $[a, b]$ is $|\{n \in [a, b] : m \mid n\}| = \lfloor b / m \rfloor - \lfloor (a - 1) / m \rfloor$ (valid also when $b < a$, where both sides vanish). Writing $c_{m}(a, b)$ for this cardinality, Euclidean division yields the two-sided integer estimates
+
+\begin{equation}
+(b + 1 - a) < m \bigl(c_m(a, b) + 1\bigr) \qquad \text{and} \qquad m \cdot c_m(a, b) \le (b + 1 - a) + m, \tag{5.1}
+\end{equation}
+
+where truncated subtraction $b + 1 - a$ in $\mathbb{N}_0$ equals $0$ when $b < a$.
+
+\textbf{Proposition 5.2} (Sparse stage-progression complement for $\alpha_-(\mathcal{H}) \ge 1$). \emph{Let $\mathcal{H} : \mathbb{N}_0 \to \mathbb{N}_0$ satisfy $\alpha_-(\mathcal{H}) \ge 1$. There exists a set $A \subseteq \mathbb{N}$ with $\underline{d}(A) = 1$ such that for every shift $t \in \mathbb{N}$ there exists $N_0(t) \in \mathbb{N}$ with the property that for all $N \ge N_0(t)$ and every set $B \subseteq \mathbb{N}_0$ satisfying $B + t \subseteq A$, one has $\mathrm{cnt}(B, N) < \mathcal{H}(N)$.}
+
+\begin{proof}
+Write $\Delta(N) = \max(0, N + 1 - \mathcal{H}(N))$. For each $m \in \mathbb{N}$, applying Proposition 2.2(3) at $c = 1 - 1/(8m) < 1$ yields $N_1(m) \ge 1$ such that $N - \mathcal{H}(N) \le N/(8m)$ for all $N \ge N_1(m)$. Putting $T(m) = \max(N_1(m), 8m + 1)$, every $N \ge T(m)$ satisfies
+
+\begin{equation}
+4m \cdot \Delta(N) < N, \tag{5.2}
+\end{equation}
+
+since $4m \cdot 0 = 0 < N$ when $\mathcal{H}(N) \ge N + 1$ and $4m(N + 1 - \mathcal{H}(N)) \le N/2 + 4m < N$ when $\mathcal{H}(N) \le N$. Define the stage endpoints recursively by $M_0 = 1$ and
+
+\begin{equation}
+M_m = \max\bigl(2 M_{m - 1},\, 8 m^3,\, T(m)\bigr) \qquad (m \ge 1), \tag{5.3}
+\end{equation}
+
+so $M_0 < M_1 < M_2 < \ldots$ with $M_m \ge 2 M_{m - 1}$, $M_m \ge 8 m^3$, and (5.2) valid for all $N \ge M_m$. Partition $[M_1, \infty)$ into the half-open stages $[M_m, M_{m + 1})$ ($m \ge 1$), set
+
+\begin{equation}
+S = \bigcup_{m = 1}^{\infty} \{n \in [M_m, M_{m + 1}) : m \mid n\}, \qquad A = \mathbb{N} \setminus S. \tag{5.4}
+\end{equation}
+
+\emph{Verification that $\underline{d}(A) = 1$.} Note $\mathrm{cnt}(A^c, N) = \mathrm{cnt}(S, N)$. Given $Q \in \mathbb{N}$, put $m_0 = 3Q \ge 3$ and $N_0 = m_0 M_{m_0} + 1$. For any $N \ge N_0$, let $K \ge m_0$ be the unique stage with $M_K \le N < M_{K + 1}$. Decomposing $S \cap [1, N]$ into $S \cap [1, M_{m_0} - 1]$ and the stage slices $S \cap [M_m, \min(M_{m + 1} - 1, N)]$ for $m_0 \le m \le K$, and applying the upper bound in (5.1) on each slice (noting $m_0 \le m \le K$), gives
+
+\[
+m_0 \sum_{m = m_0}^K c_m\bigl(M_m, \min(M_{m + 1} - 1, N)\bigr) \le \sum_{m = m_0}^K \bigl(\min(M_{m + 1}, N + 1) - M_m\bigr) + \sum_{m = m_0}^K K \le N + K^2.
+\]
+
+Since $8 K^2 \le 8 K^3 \le M_K \le N$ and $m_0 (M_{m_0} - 1) < N_0 \le N$, we deduce
+
+\[
+3Q \cdot \mathrm{cnt}(S, N) = m_0 \cdot \mathrm{cnt}(S, N) \le m_0 (M_{m_0} - 1) + N + K^2 < N + N + N = 3N,
+\]
+
+whence $Q \cdot \mathrm{cnt}(A^c, N) < N$ for all $N \ge N_0$. Therefore $\underline{d}(A) = 1$.
+
+\emph{Window lower bound and shift exclusion.} Fix $t \in \mathbb{N}$ and put $N_0(t) = \max(M_2, 2t + 2) \ge 1$. For any $N \ge N_0(t)$, let $m$ be the unique stage with $M_m \le N < M_{m + 1}$; since $N \ge M_2$, we have $m \ge 2$. Set $u = \max(M_{m - 1}, t + 1) \ge 1$. Because $2 M_{m - 1} \le M_m \le N$ and $2(t + 1) = 2t + 2 \le N$, we have $2u \le N$. Consider the two disjoint finite sets
+
+\[
+F_1 = \{n \in [u, M_m - 1] : (m - 1) \mid n\}, \qquad F_2 = \{n \in [\max(u, M_m), N] : m \mid n\}.
+\]
+
+By definition (5.4), $F_1 \cup F_2 \subseteq S \cap [t + 1, N + t]$. The two interval lengths sum to $N + 1 - u$, so the lower bound in (5.1) (with $m - 1 \le m$ on $F_1$) yields $N + 1 - u + 2 \le m(|F_1| + |F_2|) + 2m$. Multiplying by $4$ and using $2u \le N$ and $8m \le 8 m^3 \le M_m \le N$ gives
+
+\[
+4m |F_1 \cup F_2| = 4m (|F_1| + |F_2|) \ge 4(N + 3 - u) - 8m \ge 2N + 12 - N = N + 12 > N.
+\]
+
+Comparing with (5.2) yields $4m \cdot \Delta(N) < N < 4m |F_1 \cup F_2|$, so $|F_1 \cup F_2| > \Delta(N)$. For any set $B$ with $B + t \subseteq A$, the injective map $n \mapsto n - t$ carries $F_1 \cup F_2$ into $[1, N] \setminus B$ (as $(n - t) + t = n \in S$ implies $n - t \notin A$, hence $n - t \notin B$). Thus $\mathrm{cnt}(B^c, N) \ge |F_1 \cup F_2| > \max(0, N + 1 - \mathcal{H}(N))$, whence $\mathrm{cnt}(B, N) = N - \mathrm{cnt}(B^c, N) < \mathcal{H}(N)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1.6]
+Item 2 is Proposition 5.1(1). For Item 1 ($k \ge 2$), if $A \subseteq \mathbb{N}$ has $\underline{d}(A) = 1$ and $\alpha_-(\mathcal{H}) < 1$, Proposition 5.1(2) yields infinite sets $B_1, \ldots, B_k \subseteq \mathbb{N}$ with $B_1 + \ldots + B_k \subseteq A$ and $|B_1 \cap [N]| > \mathcal{H}(N)$ infinitely often, ruling out any eventual bound. Conversely, if $\alpha_-(\mathcal{H}) \ge 1$, let $A \subseteq \mathbb{N}$ be the lower-density-$1$ set from Proposition 5.2. Given any infinite sets $B_1, \ldots, B_k \subseteq \mathbb{N}$ with $B_1 + \ldots + B_k \subseteq A$, pick one element $b_j^* \in B_j$ for each $j$ and set $t_{j_0} = \sum_{j \neq j_0} b_j^* \ge 1$ (nonempty since $k \ge 2$). Then $B_{j_0} + t_{j_0} \subseteq A$ for every $j_0$, so for all $N \ge \max_{1 \le j_0 \le k} N_0(t_{j_0})$ we obtain $|B_{j_0} \cap [N]| < \mathcal{H}(N)$ simultaneously for all $j_0$. Taking $k = 2$ and $\mathcal{H}_1(N) = \lfloor \sqrt{N} \rfloor$ ($\alpha_-(\mathcal{H}_1) = 0 < 1$) answers Question 3.3 in the negative.
+
+For Item 3, $\mathcal{H}_1(N) = \lfloor \sqrt{N} \rfloor$ has $\alpha_-(\mathcal{H}_1) = 0$. Next, $\mathcal{H}_2(N) = \lfloor (N + 1)/2 \rfloor$ is positive on $\mathbb{N}$, non-decreasing, and unbounded, with $\mathcal{H}_2(N) \ge N/2$ for all $N \ge 1$ (so $\alpha_-(\mathcal{H}_2) > 0$) and $4 \mathcal{H}_2(N) < 3N$ for all $N \ge 5$ (so $\alpha_-(\mathcal{H}_2) \not\ge 1$ by Proposition 2.2(3) at $c = 3/4$). Finally, $\mathcal{H}_3(N) = \max(1, N - \lfloor \sqrt{N} \rfloor)$ satisfies $\mathcal{H}_3(N) \ge 1$, is non-decreasing because $\lfloor \sqrt{N + 1} \rfloor \le \lfloor \sqrt{N} \rfloor + 1$ (as $N + 1 \le (\lfloor \sqrt{N} \rfloor + 1)^2 < (\lfloor \sqrt{N} \rfloor + 2)^2$), tends to infinity since $\mathcal{H}_3((b + 2)^2) \ge (b + 2)^2 - (b + 2) \ge b$, obeys $\mathcal{H}_3(N) < N$ for every $N \ge 2$ (as $\lfloor \sqrt{N} \rfloor \ge 1$), and satisfies $\alpha_-(\mathcal{H}_3) \ge 1$: for any $c < 1$, picking $M \in \mathbb{N}$ with $M > 1/(1 - c)$ gives $M \lfloor \sqrt{N} \rfloor \le \lfloor \sqrt{N} \rfloor^2 \le N$ for all $N \ge M^2$, so $\mathcal{H}_3(N) \ge N - \lfloor \sqrt{N} \rfloor \ge (1 - 1/M) N \ge c N$ for all $N \ge \max(M^2, 1)$. Combining Theorems 1.3 and 1.6(1) completes the three-phase verification.
+\end{proof}
+
+\section{Symmetric and IP-Set Contrast under the Dyadic Parity Coloring}
+
+For every $n \in \mathbb{N}$, let $\lambda(n) = \lfloor \log_2 n \rfloor \in \mathbb{N}_0$ be the unique integer with $2^{\lambda(n)} \le n < 2^{\lambda(n) + 1}$, and recall $c_{\mathrm{dyad}}(n) = \lambda(n) \bmod 2 \in \{0, 1\}$. If two integers $b_1, b_2 \in \mathbb{N}$ lie in the same dyadic shell $[2^m, 2^{m + 1})$, then $2^{m + 1} \le b_1 + b_2 < 2^{m + 2}$, so
+
+\begin{equation}
+\lambda(b_1 + b_2) = m + 1. \tag{6.1}
+\end{equation}
+
+\begin{proof}[Proof of Theorem 1.7]
+(1) Suppose $B \subseteq \mathbb{N}$ has $\mathrm{FS}(B)$ monochromatic of color $\varepsilon \in \{0, 1\}$ under $c_{\mathrm{dyad}}$. For every $b \in B$, the singleton sum $b$ lies in $\mathrm{FS}(B)$, so $\lambda(b) \equiv \varepsilon \pmod 2$. Moreover, $\lambda$ is injective on $B$: if $b_1, b_2 \in B$ were distinct with $\lambda(b_1) = \lambda(b_2) = m$, then the two-element sum $b_1 + b_2$ would lie in $\mathrm{FS}(B)$ and satisfy $\lambda(b_1 + b_2) = m + 1 \not\equiv m \equiv \varepsilon \pmod 2$ by (6.1), a contradiction. Hence for every $N \in \mathbb{N}$, $\lambda$ maps $B \cap [N]$ injectively into $\{m \in [0, \lambda(N)] : m \equiv \varepsilon \pmod 2\}$, which is contained in $\{2j + \varepsilon : 0 \le j \le \lfloor \lambda(N) / 2 \rfloor\}$ of size $\lfloor \lambda(N) / 2 \rfloor + 1$.
+
+For sharpness, let $B_{\mathrm{IP}} = \{4^j : j \in \mathbb{N}_0\} \subseteq \mathbb{N}$, which is infinite. Given any finite nonempty $F \subseteq B_{\mathrm{IP}}$, write each element as $4^j = 2^{2j}$ and let $K$ be the largest exponent occurring in $F$. Then
+
+\[
+2^{2K} = 4^K \le \sum_{x \in F} x \le \sum_{j = 0}^K 4^j < 2 \cdot 4^K = 2^{2K + 1}
+\]
+
+(since $\sum_{j = 0}^K 4^j < 2 \cdot 4^K$ for all $K \ge 0$ by immediate induction), so $\lambda(\sum_{x \in F} x) = 2K$ is even and $c_{\mathrm{dyad}}(\sum_{x \in F} x) = 0$. Furthermore, for every $N \in \mathbb{N}$ and $j \in \mathbb{N}_0$, $4^j = 2^{2j} \le N \iff 2j \le \lambda(N) \iff j \le \lfloor \lambda(N) / 2 \rfloor$, giving $|B_{\mathrm{IP}} \cap [N]| = \lfloor \lambda(N) / 2 \rfloor + 1$.
+
+(2) Suppose $B \subseteq \mathbb{N}$ has $B +_{\neq} B$ monochromatic of color $\varepsilon \in \{0, 1\}$ under $c_{\mathrm{dyad}}$, let $b_0 \in B$ (so $b_0 \ge 1$), and let $N \in \mathbb{N}$. Every $b \in B \cap [N]$ either satisfies $b \le b_0$ (at most $b_0$ elements, lying in $[1, \min(b_0, N)]$) or satisfies $b > b_0$, in which case $b \ge 2$ and $1 \le \lambda(b) \le \lambda(N)$. For each $m \in [1, \lambda(N)]$, put $D_m = \{b \in B \cap [N] : b > b_0 \text{ and } \lambda(b) = m\}$. If $m \equiv \varepsilon \pmod 2$, then $|D_m| \le 1 \le b_0$, because two distinct elements $x, y \in D_m$ would give $x + y \in B +_{\neq} B$ with $\lambda(x + y) = m + 1 \not\equiv \varepsilon \pmod 2$ by (6.1). If $m \not\equiv \varepsilon \pmod 2$, then every $b \in D_m$ satisfies $b \neq b_0$ and $2^m \le b < 2^{m + 1}$, and we must have $b \ge 2^{m + 1} - b_0$ (otherwise $2^m \le b + b_0 < 2^{m + 1}$ would yield $\lambda(b + b_0) = m \not\equiv \varepsilon \pmod 2$ for $b + b_0 \in B +_{\neq} B$); thus $D_m \subseteq [2^{m + 1} - b_0, 2^{m + 1})$, so $|D_m| \le b_0$. Summing over the $\lambda(N)$ shells $1 \le m \le \lambda(N)$ gives $|B \cap [N]| \le b_0 + \lambda(N) b_0 = b_0 (\lambda(N) + 1)$.
+
+For the unrestricted self-sumset witness, put $f(j) = 2^{2j + 3} - 1$ ($j \in \mathbb{N}_0$) and $B_{\mathrm{sym}} = \{f(j) : j \in \mathbb{N}_0\} \subseteq \mathbb{N}$. Since $2^{2j + 3} \ge 8$ and $f$ is strictly increasing, $B_{\mathrm{sym}}$ is infinite. For any $i, j \in \mathbb{N}_0$, putting $m = \max(i, j)$ gives $2^{2i + 3}, 2^{2j + 3} \in [8, 2^{2m + 3}]$ with one equal to $2^{2m + 3}$, so
+
+\[
+2^{2m + 3} \le (2^{2i + 3} - 1) + (2^{2j + 3} - 1) = 2^{2i + 3} + 2^{2j + 3} - 2 < 2 \cdot 2^{2m + 3} = 2^{2m + 4}.
+\]
+
+Hence $\lambda(f(i) + f(j)) = 2m + 3$ is odd and $c_{\mathrm{dyad}}(B_{\mathrm{sym}} + B_{\mathrm{sym}}) = \{1\}$. For any $N \ge 7$, $\lambda(N + 1) \ge 3$ and $f(j) \le N \iff 2^{2j + 3} \le N + 1 \iff 2j + 3 \le \lambda(N + 1) \iff j < \lfloor (\lambda(N + 1) - 1) / 2 \rfloor$, giving $|B_{\mathrm{sym}} \cap [N]| = \lfloor (\lambda(N + 1) - 1) / 2 \rfloor$.
+
+(3) First verify by induction that $8(k + 1) < 2^{k + 7}$ for all $k \in \mathbb{N}_0$ (at $k = 0$, $8 < 128$; for the step, $8(k + 2) = 8(k + 1) + 8 < 2^{k + 7} + 2^{k + 7} = 2^{k + 8}$). Let $B \subseteq \mathbb{N}$ be infinite with $B +_{\neq} B$ monochromatic under $c_{\mathrm{dyad}}$, pick $b_0 \in B$, and set $m_0 = 4(b_0 + 14)$ and $N_0 = 2^{m_0} \ge 1$. For every $N \ge N_0$, write $L = \lambda(N) \ge m_0$ and $h = \lfloor L / 2 \rfloor \ge 2(b_0 + 14)$. Then $(2^h)^2 = 2^{2h} \le 2^L \le N$, so $2^h \le \lfloor \sqrt{N} \rfloor$. Moreover, $\lfloor h / 2 \rfloor \ge b_0 + 14 > b_0$ gives $b_0 \le 2^{\lfloor h / 2 \rfloor}$, while $u = h - \lfloor h / 2 \rfloor \ge 15$ gives $L + 1 \le 2h + 2 \le 4u + 2 \le 8(u - 6) < 2^u$. Multiplying and applying Item 2 yields
+
+\[
+|B \cap [N]| \le b_0 (L + 1) < 2^{\lfloor h / 2 \rfloor} \cdot 2^{h - \lfloor h / 2 \rfloor} = 2^h \le \lfloor \sqrt{N} \rfloor.
+\]
+
+The contrasting failure of every finite $r$-coloring ($r \ge 2$) on asymmetric $k$-fold sumsets ($k \ge 2$) for $\mathcal{H}_1(N) = \lfloor \sqrt{N} \rfloor$ is Theorem 1.6(3).
+\end{proof}
+
+\section{Formal Verification and Illustrative Data}
+
+\subsection{Correspondence with the Lean 4 formalization}
+
+All definitions, lemmas, and theorems in Sections 2--6 have been formally verified in Lean 4 in {\normalfont\texttt{Arxiv260607310.\allowbreak{}lean}} from the standard axioms {\normalfont\texttt{propext}}, {\normalfont\texttt{Classical.\allowbreak{}choice}}, and {\normalfont\texttt{Quot.\allowbreak{}sound}} alone, with zero unproved assumptions. The public specification layer introduces {\normalfont\texttt{IsPosIntSet}} ({\normalfont\texttt{\#L65}}), {\normalfont\texttt{IsGrowth\allowbreak{}Function}} ({\normalfont\texttt{\#L70}}), {\normalfont\texttt{prefixCount}} ({\normalfont\texttt{\#L76}}), {\normalfont\texttt{lowerGrowth\allowbreak{}Ratio}} ({\normalfont\texttt{\#L80}}), {\normalfont\texttt{upperNatural\allowbreak{}Density}} ({\normalfont\texttt{\#L84}}), {\normalfont\texttt{lowerNatural\allowbreak{}Density}} ({\normalfont\texttt{\#L88}}), {\normalfont\texttt{HasNatural\allowbreak{}Density}} ({\normalfont\texttt{\#L92}}), {\normalfont\texttt{IsSyndeticPos}} ({\normalfont\texttt{\#L96}}), {\normalfont\texttt{IsMonochromatic\allowbreak{}KFold}} ({\normalfont\texttt{\#L100}}), {\normalfont\texttt{HasEventual\allowbreak{}ColoringBound}} ({\normalfont\texttt{\#L107}}), {\normalfont\texttt{HasEventual\allowbreak{}DensityOneBound}} ({\normalfont\texttt{\#L119}}), the lexicon-power normal-word primitives {\normalfont\texttt{blockLen}} ({\normalfont\texttt{\#L130}}), {\normalfont\texttt{stageReps}} ({\normalfont\texttt{\#L134}}), {\normalfont\texttt{stageLen}} ({\normalfont\texttt{\#L138}}), {\normalfont\texttt{stageStart}} ({\normalfont\texttt{\#L142}}), {\normalfont\texttt{stageOf}} ({\normalfont\texttt{\#L146}}), and {\normalfont\texttt{normal\allowbreak{}Word}} ({\normalfont\texttt{\#L153}}), the oscillating step function {\normalfont\texttt{factorialStep}} ({\normalfont\texttt{\#L160}}), and the four dyadic primitives {\normalfont\texttt{dyadic\allowbreak{}Coloring}} ({\normalfont\texttt{\#L166}}), {\normalfont\texttt{finite\allowbreak{}Sums}} ({\normalfont\texttt{\#L170}}), {\normalfont\texttt{distinctPair\allowbreak{}Sums}} ({\normalfont\texttt{\#L174}}), and {\normalfont\texttt{selfSums}} ({\normalfont\texttt{\#L178}}).
+
+The exported theorems match the paper's results in strictly ascending order:
+
+\begin{itemize}
+\item Proposition 2.2(1) and (3): {\normalfont\texttt{lowerGrowth\allowbreak{}Ratio\_\allowbreak{}pos\_\allowbreak{}iff}} ({\normalfont\texttt{\#L430}}) and {\normalfont\texttt{lowerGrowth\allowbreak{}Ratio\_\allowbreak{}ge\_\allowbreak{}one\_\allowbreak{}iff}} ({\normalfont\texttt{\#L536}}).
+\item Theorem 1.4(1) and (2): {\normalfont\texttt{subseq\_\allowbreak{}idempotent\_\allowbreak{}partial\_\allowbreak{}sumsets}} ({\normalfont\texttt{\#L1247}}) and {\normalfont\texttt{syndetic\_\allowbreak{}kfold\_\allowbreak{}growth\_\allowbreak{}unbounded}} ({\normalfont\texttt{\#L1277}}).
+\item Theorem 1.5: {\normalfont\texttt{normal\allowbreak{}Word\_\allowbreak{}lt}} ({\normalfont\texttt{\#L1453}}), {\normalfont\texttt{normal\allowbreak{}Word\_\allowbreak{}cylinder\_\allowbreak{}discrepancy}} ({\normalfont\texttt{\#L1925}}), {\normalfont\texttt{normal\allowbreak{}Word\_\allowbreak{}cylinder\_\allowbreak{}density}} ({\normalfont\texttt{\#L2225}}), {\normalfont\texttt{normal\allowbreak{}Word\_\allowbreak{}color\_\allowbreak{}density}} ({\normalfont\texttt{\#L2335}}), together with {\normalfont\texttt{normal\allowbreak{}Word\_\allowbreak{}mono\allowbreak{}chromatic\_\allowbreak{}kfold\_\allowbreak{}zero\_\allowbreak{}density}} ({\normalfont\texttt{\#L2392}}).
+\item Theorem 1.3, the negative resolution of Question 3.4, and the factorial step sharpness: {\normalfont\texttt{eventual\_\allowbreak{}coloring\_\allowbreak{}bound\_\allowbreak{}iff}} ({\normalfont\texttt{\#L2443}}), {\normalfont\texttt{question\_\allowbreak{}3\_\allowbreak{}4\_\allowbreak{}iff}} ({\normalfont\texttt{\#L2499}}), {\normalfont\texttt{not\_\allowbreak{}question\_\allowbreak{}3\_\allowbreak{}4}} ({\normalfont\texttt{\#L2599}}), and {\normalfont\texttt{factorialStep\_\allowbreak{}no\_\allowbreak{}coloring\_\allowbreak{}bound}} ({\normalfont\texttt{\#L2673}}).
+\item Theorem 1.6 and the negative resolution of Question 3.3: {\normalfont\texttt{density\_\allowbreak{}one\_\allowbreak{}partial\_\allowbreak{}sumsets\_\allowbreak{}upper\_\allowbreak{}density\_\allowbreak{}one}} ({\normalfont\texttt{\#L2886}}), the dichotomy {\normalfont\texttt{eventual\_\allowbreak{}density\_\allowbreak{}one\_\allowbreak{}bound\_\allowbreak{}iff}} ({\normalfont\texttt{\#L3491}}), {\normalfont\texttt{question\_\allowbreak{}3\_\allowbreak{}3\_\allowbreak{}iff}} ({\normalfont\texttt{\#L3546}}), {\normalfont\texttt{not\_\allowbreak{}question\_\allowbreak{}3\_\allowbreak{}3}} ({\normalfont\texttt{\#L3603}}), and {\normalfont\texttt{three\_\allowbreak{}phase\_\allowbreak{}separation}} ({\normalfont\texttt{\#L3632}}).
+\item Theorem 1.7 (dyadic parity): {\normalfont\texttt{dyadic\allowbreak{}Coloring\_\allowbreak{}finite\allowbreak{}Sums\_\allowbreak{}bound}} ({\normalfont\texttt{\#L3776}}), its sharpness {\normalfont\texttt{dyadic\allowbreak{}Coloring\_\allowbreak{}finite\allowbreak{}Sums\_\allowbreak{}sharp}} ({\normalfont\texttt{\#L3837}}), the ceiling {\normalfont\texttt{dyadic\allowbreak{}Coloring\_\allowbreak{}distinct\allowbreak{}Pair\allowbreak{}Sums\_\allowbreak{}bound}} ({\normalfont\texttt{\#L3924}}), and the self-sumset witness {\normalfont\texttt{dyadic\allowbreak{}Coloring\_\allowbreak{}self\allowbreak{}Sums\_\allowbreak{}sharp}} ({\normalfont\texttt{\#L4006}}).
+\end{itemize}
+
+\subsection{Numerical illustrations of the constructions and phase regimes}
+
+By (4.1), the first four stages of the binary universal Borel-normal word $\chi_2$ have parameters $(b_2(L), R_2(L), \ell_2(L), T_2(L))$ equal to $(2, 2, 4, 0)$ when $L = 1$, to $(8, 16, 128, 4)$ when $L = 2$, to $(24, 512, 12288, 132)$ when $L = 3$, and to $(64, 65536, 4194304, 12420)$ when $L = 4$. Table 1 lists exact empirical shifted-cylinder counts of $\chi_2$ at the first stage-$4$ boundary $N = T_2(4) = 12420 = 4 + 128 + 12288$, where $\chi_2$ already exhibits sub-$0.002$ deviation from $2^{-m}$ across contiguous and gapped patterns alike.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact shifted-cylinder counts and empirical $[0, N)$-discrepancies of $\chi_2$ at the stage-$4$ boundary $N = T_2(4) = 12420$.}
+\label{tab:t1}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Shifts $(s_u)$ & Pattern $(a_u)$ & $m$ & $D$ & $[0, N)$ & $[1, N]$ & Stage-$3$ int. & $2^{-m}$ & Discrepancy \\
+\midrule
+$(0)$ & $(0)$ & $1$ & $0$ & $6210$ & $6210$ & $6144$ & $0.500$ & $0.000000$ \\
+$(0)$ & $(1)$ & $1$ & $0$ & $6210$ & $6210$ & $6144$ & $0.500$ & $0.000000$ \\
+$(0, 1)$ & $(0, 0)$ & $2$ & $1$ & $3104$ & $3105$ & $2048$ & $0.250$ & $0.000081$ \\
+$(0, 1)$ & $(1, 0)$ & $2$ & $1$ & $3106$ & $3106$ & $2048$ & $0.250$ & $0.000081$ \\
+$(0, 2)$ & $(0, 0)$ & $2$ & $2$ & $3090$ & $3090$ & $1024$ & $0.250$ & $0.001208$ \\
+$(0, 1, 2)$ & $(1, 1, 1)$ & $3$ & $2$ & $1552$ & $1552$ & $512$ & $0.125$ & $0.000040$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table 2 summarizes the complete classification across representative admissible growth functions $\mathcal{H} : \mathbb{N} \to \mathbb{N}$, contrasting asymmetric monochromatic sumsets $B_1 + \ldots + B_k$ (Theorem 1.3), lower-density-$1$ sumsets (Theorem 1.6), and symmetric or IP monochromatic configurations under $c_{\mathrm{dyad}}$ (Theorem 1.7).
+
+\begin{table}[htbp]
+\centering
+\caption{Phase classification of eventual maximum-growth bounds across representative admissible growth functions $\mathcal{H}$.}
+\label{tab:t2}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+$\mathcal{H}(N)$ ($N \ge 1$) & $\alpha_-(\mathcal{H})$ & $\limsup \mathcal{H}(N)/N$ & Q3.4 ($r, k \ge 2$) & Q3.3 ($k \ge 2$) & $c_{\mathrm{dyad}}$ on $B +_{\neq} B$ \\
+\midrule
+$\lfloor \log_2 N \rfloor + 1$ & $0$ & $0$ & No & No & No ($B = \bigcup_{j \ge 2} [2^{2j + 1} - 3, 2^{2j + 1})$) \\
+$\lfloor \sqrt{N} \rfloor$ & $0$ & $0$ & No & No & Yes \\
+$\mathcal{H}_{\mathrm{fac}}(N)$ & $0$ & $1$ & No & No & Yes \\
+$\lfloor (N + 1)/2 \rfloor$ & $1/2$ & $1/2$ & Yes (via $\chi_r$) & No & Yes \\
+$\max(1, N - \lfloor \sqrt{N} \rfloor)$ & $1$ & $1$ & Yes (via $\chi_r$) & Yes (Prop.~5.2) & Yes \\
+$N$ & $1$ & $1$ & Yes (via $\chi_r$) & Yes (Prop.~5.2) & Yes \\
+$N^2$ & $\infty$ & $\infty$ & Yes (trivial) & Yes (trivial) & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table 3 compares the exact prefix counts of the extremal dyadic IP-set $B_{\mathrm{IP}} = \{4^j : j \ge 0\}$ and symmetric self-sumset witness $B_{\mathrm{sym}} = \{2^{2j + 3} - 1 : j \ge 0\}$ against the four benchmark growth functions $\mathcal{H}_1$, $\mathcal{H}_{\mathrm{fac}}$, $\mathcal{H}_2$, and $\mathcal{H}_3$ across powers of $2$ and Mersenne thresholds up to $N = 1024$.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact prefix counts of $B_{\mathrm{IP}}$ and $B_{\mathrm{sym}}$ under $c_{\mathrm{dyad}}$ alongside the four benchmark growth functions $\mathcal{H}_1$, $\mathcal{H}_{\mathrm{fac}}$, $\mathcal{H}_2$, and $\mathcal{H}_3$.}
+\label{tab:t3}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$N$ & $\lfloor \log_2 N \rfloor$ & $|B_{\mathrm{IP}} \cap [N]|$ & $|B_{\mathrm{sym}} \cap [N]|$ & $\mathcal{H}_1(N)$ & $\mathcal{H}_{\mathrm{fac}}(N)$ & $\mathcal{H}_2(N)$ & $\mathcal{H}_3(N)$ \\
+\midrule
+$1$ & $0$ & $1$ & $0$ & $1$ & $1$ & $1$ & $1$ \\
+$4$ & $2$ & $2$ & $0$ & $2$ & $2$ & $2$ & $2$ \\
+$7$ & $2$ & $2$ & $1$ & $2$ & $6$ & $4$ & $5$ \\
+$16$ & $4$ & $3$ & $1$ & $4$ & $6$ & $8$ & $12$ \\
+$31$ & $4$ & $3$ & $2$ & $5$ & $24$ & $16$ & $26$ \\
+$64$ & $6$ & $4$ & $2$ & $8$ & $24$ & $32$ & $56$ \\
+$127$ & $6$ & $4$ & $3$ & $11$ & $120$ & $64$ & $116$ \\
+$256$ & $8$ & $5$ & $3$ & $16$ & $120$ & $128$ & $240$ \\
+$511$ & $8$ & $5$ & $4$ & $22$ & $120$ & $256$ & $489$ \\
+$1024$ & $10$ & $6$ & $4$ & $32$ & $720$ & $512$ & $992$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{Bergelson1985}
+V.~Bergelson, \emph{Sets of recurrence of $\mathbb{Z}^m$-actions and properties of sets of differences in $\mathbb{Z}^m$}, J. London Math. Soc. (2) \textbf{31} (1985), no.~2, 295--304. \url{https://doi.org/10.1112/jlms/s2-31.2.295}
+
+\bibitem{Champernowne1933}
+D.~G. Champernowne, \emph{The construction of decimals normal in the scale of ten}, J. London Math. Soc. \textbf{s1-8} (1933), no.~4, 254--260. \url{https://doi.org/10.1112/jlms/s1-8.4.254}
+
+\bibitem{CharamarasMountakis2025}
+D.~Charamaras and A.~Mountakis, \emph{Finding product sets in some classes of amenable groups}, Forum Math. Sigma \textbf{13} (2025), Paper No.~e10. \url{https://doi.org/10.1017/fms.2024.155}
+
+\bibitem{DahiaMarcianoSouza2026}
+G.~Dahia, J.~P. Marciano, and V.~Souza, \emph{Dense sets without large sumsets}, arXiv preprint arXiv:2607.15269 (2026). \url{https://arxiv.org/abs/2607.15269}
+
+\bibitem{DiNasso2015}
+M.~Di~Nasso, I.~Goldbring, R.~Jin, S.~Leth, M.~Lupini, and K.~Mahlburg, \emph{On a sumset conjecture of Erd\H{o}s}, Canad. J. Math. \textbf{67} (2015), no.~4, 795--809. \url{https://doi.org/10.4153/CJM-2014-016-0}
+
+\bibitem{Ellis1958}
+R.~Ellis, \emph{Distal transformation groups}, Pacific J. Math. \textbf{8} (1958), no.~3, 401--405. \url{https://doi.org/10.2140/pjm.1958.8.401}
+
+\bibitem{HernandezHetzel2026}
+F.~Hern\'andez and L.~Hetzel, \emph{On growth rates of infinite and finite sumsets}, arXiv preprint arXiv:2606.07310 (2026), submitted June 5, 2026, 18~pp. \url{https://arxiv.org/abs/2606.07310}
+
+\bibitem{Hindman1974}
+N.~Hindman, \emph{Finite sums from sequences within cells of a partition of $N$}, J. Combin. Theory Ser.~A \textbf{17} (1974), no.~1, 1--11. \url{https://doi.org/10.1016/0097-3165(74)90023-5}
+
+\bibitem{Hindman1982}
+N.~Hindman, \emph{On density, translates, and pairwise sums of integers}, J. Combin. Theory Ser.~A \textbf{33} (1982), no.~2, 147--157. \url{https://doi.org/10.1016/0097-3165(82)90003-6}
+
+\bibitem{HindmanStrauss2012}
+N.~Hindman and D.~Strauss, \emph{Algebra in the Stone--\v{C}ech Compactification: Theory and Applications}, 2nd rev. and extended ed., De Gruyter Textbook, Walter de Gruyter, Berlin, 2012. \url{https://doi.org/10.1515/9783110258356}
+
+\bibitem{Host2019}
+B.~Host, \emph{A short proof of a conjecture of Erd\H{o}s proved by Moreira, Richter and Robertson}, Discrete Anal. (2019), Paper No.~19, 10~pp. \url{https://doi.org/10.19086/da.11129}
+
+\bibitem{Kousek2026}
+I.~Kousek, \emph{Asymmetric infinite sumsets in large sets of integers}, Forum Math. Sigma \textbf{14} (2026), Paper No.~e7. \url{https://doi.org/10.1017/fms.2025.10157}
+
+\bibitem{KMRR2024JAMS}
+B.~Kra, J.~Moreira, F.~K. Richter, and D.~Robertson, \emph{Infinite sumsets in sets with positive density}, J. Amer. Math. Soc. \textbf{37} (2024), no.~3, 637--682. \url{https://doi.org/10.1090/jams/1030}
+
+\bibitem{KMRR2024CAMS}
+B.~Kra, J.~Moreira, F.~K. Richter, and D.~Robertson, \emph{A proof of Erd\H{o}s's $B + B + t$ conjecture}, Commun. Amer. Math. Soc. \textbf{4} (2024), no.~10, 480--494. \url{https://doi.org/10.1090/cams/34}
+
+\bibitem{KMRR2025BAMS}
+B.~Kra, J.~Moreira, F.~K. Richter, and D.~Robertson, \emph{Problems on infinite sumset configurations in the integers and beyond}, Bull. Amer. Math. Soc. (N.S.) \textbf{62} (2025), no.~4, 537--574. \url{https://doi.org/10.1090/bull/1868}
+
+\bibitem{KMRR2026Invent}
+B.~Kra, J.~Moreira, F.~K. Richter, and D.~Robertson, \emph{The density finite sums theorem}, Invent. Math. \textbf{243} (2026), no.~1, 1--31. \url{https://doi.org/10.1007/s00222-025-01371-8}
+
+\bibitem{MRR2019}
+J.~Moreira, F.~K. Richter, and D.~Robertson, \emph{A proof of a sumset conjecture of Erd\H{o}s}, Ann. of Math. (2) \textbf{189} (2019), no.~2, 605--652. \url{https://doi.org/10.4007/annals.2019.189.2.4}
+
+\bibitem{Nathanson1980}
+M.~B. Nathanson, \emph{Sumsets contained in infinite sets of integers}, J. Combin. Theory Ser.~A \textbf{28} (1980), no.~2, 150--155. \url{https://doi.org/10.1016/0097-3165(80)90081-3}
+
+\end{thebibliography}
+
+\end{document}
